@@ -1,0 +1,15 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:transparent;user-select:none;pointer-events:none}
+body{font-family:"Barlow Condensed","Arial Narrow",sans-serif;color:#f3f3f1}
+#hud{position:fixed;bottom:2.4vh;display:flex;gap:.8vh;left:18vw}
+#hud[hidden],.stat[hidden]{display:none}
+#hud.center{left:50%;transform:translateX(-50%)}
+.stat{width:5.4vh;text-align:center}
+.box{position:relative;height:5.4vh;overflow:hidden;background:rgba(15,16,19,.78);border-radius:.8vh}
+.fill{position:absolute;left:0;right:0;bottom:0;background:var(--c);opacity:.3;transition:height .4s}
+.bar{position:absolute;left:0;bottom:0;height:.45vh;background:var(--c);transition:width .4s}
+svg{position:relative;width:2.8vh;height:2.8vh;margin-top:1.2vh;fill:var(--c)}
+b{display:block;margin-top:.3vh;font-size:1.9vh;text-shadow:0 1px 3px #000}
+.low .box{animation:low 1s infinite alternate}
+@keyframes low{to{box-shadow:inset 0 0 0 .3vh var(--c);background:rgba(90,15,15,.85)}}
+@media (prefers-reduced-motion:reduce){.low .box{animation:none;box-shadow:inset 0 0 0 .3vh var(--c)}}
