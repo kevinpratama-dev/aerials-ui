@@ -1,0 +1,199 @@
+#screen>#xapp {
+    padding: 48px 0 26px;
+    background: #000
+}
+
+#xapp {
+    display: flex;
+    flex-direction: column
+}
+
+.xBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 14px;
+    font-size: 14px;
+    color: #1d9bf0
+}
+
+.xBar b {
+    color: #fff;
+    font-size: 17px
+}
+
+.xBar button:disabled {
+    opacity: .35
+}
+
+#xFeed {
+    flex: 1;
+    overflow-y: auto;
+    touch-action: pan-y
+}
+
+#xFeed article {
+    padding: 12px 14px;
+    border-bottom: 1px solid #2f3336;
+    font-size: 14px
+}
+
+#xFeed small {
+    color: #71767b;
+    font-size: 11px;
+    display: block
+}
+
+#xFeed p {
+    margin-top: 5px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    user-select: text
+}
+
+#xFeed .xEmpty {
+    text-align: center;
+    color: #71767b;
+    padding-top: 60px
+}
+
+.xPhotos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    margin-top: 8px;
+    border-radius: 14px;
+    overflow: hidden
+}
+
+.xPhotos.n1 {
+    grid-template-columns: 1fr
+}
+
+.xPhotos button,
+#xPreview button,
+#xPickGrid button {
+    position: relative;
+    aspect-ratio: 1;
+    background: #16181c center/cover
+}
+
+#xNew {
+    position: absolute;
+    right: 16px;
+    bottom: 42px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #1d9bf0;
+    font-size: 30px
+}
+
+.xSheet {
+    position: absolute;
+    inset: 48px 0 26px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    background: #000;
+    animation: camin .2s
+}
+
+#xText {
+    height: 130px;
+    margin: 0 14px;
+    resize: none;
+    border: 0;
+    border-bottom: 1px solid #2f3336;
+    outline: 0;
+    background: none;
+    color: #fff;
+    font: 16px inherit;
+    user-select: text
+}
+
+#xPreview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 12px 14px
+}
+
+#xPreview button {
+    border-radius: 12px
+}
+
+#xPreview span,
+#xPickGrid span {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #1d9bf0;
+    font-size: 12px;
+    line-height: 22px
+}
+
+#xAdd {
+    color: #1d9bf0;
+    padding: 10px;
+    font-size: 14px
+}
+
+#xStatus {
+    text-align: center;
+    color: #ff453a;
+    font-size: 12px;
+    padding: 6px 14px
+}
+
+#xPickGrid {
+    flex: 1;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    align-content: start;
+    touch-action: pan-y
+}
+
+#xPickGrid button.on {
+    opacity: .65
+}
+
+#xLight {
+    z-index: 4
+}
+
+#xLightStage {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+#xLightImg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform .2s
+}
+
+#xLightImg.zoom {
+    transform: scale(2.5)
+}
+
+#xLightLoad {
+    position: absolute;
+    font-size: 13px;
+    text-shadow: 0 1px 4px #000
+}
+
+#xLight footer button {
+    font-size: 30px;
+    width: 40px
+}
