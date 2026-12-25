@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Aerials Roleplay - Speedometer</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<div id="speedo" hidden>
+  <svg viewBox="0 0 200 200">
+    <path class="track" pathLength="100" d="M43 157A80 80 0 1 1 157 157"/>
+    <path id="arc" pathLength="100" d="M43 157A80 80 0 1 1 157 157"/>
+    <text id="speed" x="100" y="112">0</text>
+    <text class="unit" x="100" y="136">km/h</text>
+  </svg>
+  <div class="row" id="fuelRow"><span>Bensin</span><i><u id="fuel"></u></i><b id="fuelN"></b></div>
+  <div class="row" id="bodyRow"><span>Kondisi</span><i><u id="body"></u></i><b id="bodyN"></b></div>
+  <div id="loc"></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
