@@ -1,1 +1,94 @@
-a
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aerials Roleplay - Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Outfit,"Segoe UI",Arial,sans-serif;color:#f4f1ee;background:#0b1020;overflow:hidden}
+.sky{position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(180deg,#0b1020 0%,#1d2747 45%,#5b4a6e 72%,#d98e73 100%)}
+svg{position:fixed;left:0;bottom:0;width:100%;height:42%}
+.shade{position:fixed;top:0;left:0;bottom:0;width:58%;background:linear-gradient(90deg,rgba(7,10,22,.92),rgba(7,10,22,.6) 60%,rgba(7,10,22,0))}
+main{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;width:460px;max-width:100%;padding:0 32px;margin-left:6vw}
+h1{font-size:60px;font-weight:600;letter-spacing:-1.5px;line-height:1}
+h2{font-size:22px;font-weight:300;color:#e8b4a0;margin:6px 0 44px}
+.field{position:relative;margin-bottom:28px}
+.field input{width:100%;background:none;border:0;border-bottom:1px solid rgba(244,241,238,.25);color:#f4f1ee;font:400 17px Outfit,Arial,sans-serif;padding:20px 0 10px;outline:0}
+.field label{position:absolute;left:0;top:20px;color:#a7a9bd;font-size:16px;pointer-events:none;transition:.2s}
+.field input:focus+label,.field input:not(:placeholder-shown)+label{top:0;font-size:12px;color:#e8b4a0}
+.field i{position:absolute;left:0;bottom:0;height:2px;width:0;background:#e8b4a0;transition:width .3s}
+.field input:focus~i{width:100%}
+#eye{position:absolute;right:0;top:18px;background:none;border:0;color:#a7a9bd;font:400 13px Outfit,Arial,sans-serif;cursor:pointer}
+#pass{padding-right:90px}
+#go{width:100%;margin-top:10px;padding:16px;border:0;border-radius:40px;background:#f4f1ee;color:#141a30;font:600 16px Outfit,Arial,sans-serif;cursor:pointer;transition:.25s}
+#go:hover{background:#e8b4a0}
+button:focus-visible{outline:2px solid #e8b4a0;outline-offset:3px}
+#msg{min-height:20px;margin-top:16px;font-size:13px;color:#ffb29c}
+@media (max-width:600px){.shade{width:100%}main{margin:0}h1{font-size:46px}}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<svg id="city" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice"></svg>
+<div class="shade"></div>
+<main>
+  <h1>Aerials</h1>
+  <h2>Roleplay</h2>
+  <div class="field">
+    <input type="text" id="user" placeholder=" " readonly tabindex="-1">
+    <label for="user">Nama UCP</label><i></i>
+  </div>
+  <div class="field">
+    <input type="password" id="pass" placeholder=" " maxlength="32">
+    <label for="pass">Kata sandi</label><i></i>
+    <button type="button" id="eye">Lihat</button>
+  </div>
+  <button type="button" id="go">Masuk</button>
+  <div id="msg" role="alert"></div>
+</main>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+
+/* Siluet kota: dua lapis gedung dengan jendela menyala */
+(function () {
+  var seed = 7, out = '';
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  function layer(color, min, max, lights) {
+    for (var x = 0; x < 1440;) {
+      var w = 40 + rnd() * 60, h = min + rnd() * (max - min), y = 400 - h;
+      out += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + color + '"/>';
+      if (lights) for (var wy = y + 14; wy < 385; wy += 18)
+        for (var wx = x + 9; wx < x + w - 10; wx += 14)
+          if (rnd() < .13) out += '<rect x="' + wx + '" y="' + wy + '" width="4" height="6" fill="#f6c79f" opacity="' + (.35 + rnd() * .5) + '"/>';
+      x += w + 2;
+    }
+  }
+  layer('#3a3357', 120, 290, false);
+  layer('#0d1226', 50, 210, true);
+  $('city').innerHTML = out;
+})();
+
+function submit() {
+  var p = $('pass').value;
+  if (!p) return $('msg').textContent = 'Isi kata sandi dulu.';
+  $('msg').textContent = '';
+  if (window.cef && cef.emit) cef.emit('auth:login', p);
+  else $('msg').textContent = 'Mode pratinjau: data login terkirim.';
+}
+if (window.cef && cef.on) cef.on('auth:user', function (name) {
+  $('user').value = name;
+  $('pass').focus();
+});
+$('go').onclick = submit;
+$('eye').onclick = function () {
+  var hidden = $('pass').type === 'password';
+  $('pass').type = hidden ? 'text' : 'password';
+  this.textContent = hidden ? 'Sembunyikan' : 'Lihat';
+};
+document.onkeydown = function (e) { if (e.keyCode === 13 && e.target.tagName !== 'BUTTON') submit(); };
+</script>
+</body>
+</html>
