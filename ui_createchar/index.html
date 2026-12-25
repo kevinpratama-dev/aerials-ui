@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembuatan Karakter</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<header><h1>Identity Creation</h1><div>Buat identitas karaktermu</div></header>
+<aside id="left">
+  <h2>Identitas</h2>
+  <div class="row"><input id="first" placeholder="Nama depan" maxlength="10"><input id="last" placeholder="Nama belakang" maxlength="10"></div>
+  <input id="origin" placeholder="Kewarganegaraan" value="Indonesia" maxlength="34">
+  <h2>Gender</h2>
+  <div class="row"><button type="button" id="g1" class="on">♂ Pria</button><button type="button" id="g2">♀ Wanita</button></div>
+  <h2>Fisik</h2>
+  <div class="row"><input id="height" type="number" placeholder="Tinggi (cm)"><input id="weight" type="number" placeholder="Berat (kg)"></div>
+  <h2>Lokasi spawn</h2>
+  <button type="button" class="on">Los Santos International Airport</button>
+</aside>
+<aside id="right">
+  <h2>Tanggal lahir</h2>
+  <small>Tahun</small>
+  <div class="row step"><button type="button" data-k="y" data-d="-1">«</button><span id="y"></span><button type="button" data-k="y" data-d="1">»</button></div>
+  <small>Bulan</small>
+  <div class="row step"><button type="button" data-k="m" data-d="-1">«</button><span id="m"></span><button type="button" data-k="m" data-d="1">»</button></div>
+  <small>Tanggal</small>
+  <div id="days"></div>
+</aside>
+<footer>
+  <div id="msg" role="alert"></div>
+  <div class="row"><button type="button" id="cancel">Batal</button><button type="button" id="create" class="main">Buat karakter</button></div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
