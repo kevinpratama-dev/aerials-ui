@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aerials Roleplay - Daftar</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<svg id="city" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice"></svg>
+<main>
+  <h1>Aerials</h1>
+  <h2>Roleplay</h2>
+  <div class="field">
+    <label for="user">Nama UCP</label>
+    <input type="text" id="user" readonly tabindex="-1">
+  </div>
+  <div class="field" id="pinbox" hidden>
+    <label for="pin">Kode verifikasi (dari BOT Discord)</label>
+    <input type="text" id="pin" inputmode="numeric" maxlength="10" autocomplete="off">
+  </div>
+  <div class="field">
+    <label for="pass">Kata sandi baru (7-32 karakter)</label>
+    <input type="password" id="pass" maxlength="32">
+  </div>
+  <div class="field">
+    <label for="pass2">Ulangi kata sandi</label>
+    <input type="password" id="pass2" maxlength="32">
+  </div>
+  <button type="button" id="show">Lihat kata sandi</button>
+  <button type="button" id="go">Daftar</button>
+  <div id="msg" role="alert"></div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
