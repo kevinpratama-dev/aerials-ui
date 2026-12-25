@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Seven Roleplay - Smartphone</title>
+<link href="css/base.css" rel="stylesheet">
+<link href="css/home.css" rel="stylesheet">
+<link href="css/panels.css" rel="stylesheet">
+<link href="css/apps.css" rel="stylesheet">
+</head>
+<body>
+<div id="phone" hidden>
+  <button id="power" title="Tutup ponsel"></button>
+  <div id="screen">
+    <header id="statusbar">
+      <span class="clock"></span><i id="island"></i>
+      <span class="right">
+        <svg viewBox="0 0 18 12"><path d="M0 9h3v3H0zM5 6h3v6H5zM10 3h3v9h-3zM15 0h3v12h-3z"/></svg>
+        <svg viewBox="0 0 16 12"><path d="M8 12l-3-3.500a4 4 0 0 1 6 0zM2.500 6a8 8 0 0 1 11 0l-1.500 1.800a6 6 0 0 0-8 0zM0 3a12 12 0 0 1 16 0l-1.300 1.600a10 10 0 0 0-13.400 0z"/></svg>
+        <span id="battery"><b></b></span><small id="batteryText"></small>
+      </span>
+    </header>
+
+    <section id="lock">
+      <div class="date"></div><div class="clock"></div>
+      <div id="lockNotifs" class="notifs"></div>
+      <p>Geser ke atas untuk membuka</p>
+    </section>
+
+    <section id="home" hidden>
+      <div class="widget"><div class="clock"></div><div class="date"></div><small id="number"></small></div>
+      <div id="pages"><div id="track"></div></div>
+      <div id="dots"></div>
+      <nav id="dock"></nav>
+    </section>
+
+    <section id="appview" hidden><div class="icon"></div><h2></h2><p>Memuat...</p></section>
+
+    <section id="call" hidden>
+      <div class="who"><div id="avatar"></div><h1></h1><p></p></div>
+      <div class="actions">
+        <button data-call="1" class="red">Tolak</button>
+        <button data-call="0" class="green">Jawab</button>
+        <button data-call="2" class="red">Akhiri</button>
+      </div>
+      <small class="hint">Buka ponsel lewat menu untuk mengakhiri panggilan.</small>
+    </section>
+
+    <section id="notifCenter" class="panel"><h3>Notifikasi</h3><div class="notifs"></div></section>
+    <section id="controlCenter" class="panel">
+      <label>Kecerahan<input id="brightness" type="range" min="35" max="100" value="100"></label>
+      <button id="dnd">Senyapkan banner</button>
+      <button id="wallpaper">Ganti wallpaper</button>
+      <button id="lockNow">Kunci layar</button>
+    </section>
+
+    <section id="ui" hidden></section>
+    <div id="banner"></div>
+    <div id="homebar"></div>
+    <div id="dim"></div>
+  </div>
+</div>
+<script src="js/bridge.js"></script>
+<script src="js/statusbar.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/home.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/call.js"></script>
+<div id="cam" hidden></div>
+<script src="js/apps.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
