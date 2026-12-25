@@ -1,0 +1,14 @@
+:root{--bg:#0f1013;--panel:rgba(23,24,28,.92);--input:#22242a;--line:#31333b;--text:#f3f3f1;--muted:#9a9ca5;--yellow:#f5b50a;--yellow-hi:#ffc933}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Barlow,"Segoe UI",Arial,sans-serif;color:var(--text);height:100vh;overflow:hidden;user-select:none}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:var(--yellow)}
+button,input{font:500 15px Barlow,Arial,sans-serif;color:var(--text);background:var(--input);border:1px solid var(--line);border-radius:4px;padding:10px;outline:0}
+button{cursor:pointer}
+button:hover,input:focus,button.on{border-color:var(--yellow)}
+button.on,button.main{background:var(--yellow);color:#141107}
+small{color:var(--muted)}
+#msg{min-height:20px;color:var(--yellow);text-align:center}
+body{background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+h1{font-size:48px}
+#slots{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.card{width:280px;background:var(--panel);border-top:3px solid var(--yellow);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:10px;text-align:center}
