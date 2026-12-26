@@ -1,0 +1,89 @@
+.panel {
+    z-index: 6;
+    background: #1118;
+    backdrop-filter: blur(30px);
+    translate: 0 -101%;
+    transition: translate .35s cubic-bezier(.2, .8, .2, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 12px
+}
+
+.panel.open {
+    translate: 0 0
+}
+
+.panel h3 {
+    font-size: 22px
+}
+
+#notifCenter .notifs {
+    overflow-y: auto;
+    flex: 1
+}
+
+.notifs:empty::after {
+    content: "Tidak ada notifikasi";
+    font-size: 13px;
+    opacity: .6
+}
+
+#lock .notifs:empty {
+    display: none
+}
+
+.notif {
+    margin-bottom: 8px;
+    padding: 10px 14px;
+    border-radius: 18px;
+    background: #ffffff2e;
+    text-align: left;
+    font-size: 13px;
+    word-break: break-word
+}
+
+.notif b {
+    display: flex;
+    justify-content: space-between
+}
+
+.notif small {
+    font-weight: 400;
+    opacity: .7
+}
+
+#controlCenter button,
+#controlCenter label {
+    padding: 18px;
+    border-radius: 22px;
+    background: #ffffff26;
+    text-align: left
+}
+
+#controlCenter button.on {
+    background: #0a84ff
+}
+
+#brightness {
+    display: block;
+    width: 100%;
+    margin-top: 12px
+}
+
+#banner {
+    position: absolute;
+    z-index: 10;
+    left: 10px;
+    right: 10px;
+    top: 48px;
+    translate: 0 -200%;
+    transition: translate .35s
+}
+
+#banner.show {
+    translate: 0 0
+}
+
+#banner .notif {
+    background: #222c
+}
