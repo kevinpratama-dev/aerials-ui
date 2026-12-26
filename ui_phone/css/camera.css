@@ -1,0 +1,218 @@
+#screen>#camera {
+    display: flex;
+    flex-direction: column;
+    padding: 48px 0 24px;
+    background: #000
+}
+
+.camTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 38px;
+    padding: 0 16px;
+    font-size: 13px
+}
+
+.camTop .on {
+    color: #ffd60a
+}
+
+.camTop small {
+    color: #8e8e93;
+    font-size: 11px
+}
+
+#camView {
+    position: relative;
+    flex: none;
+    height: 453px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #111;
+    touch-action: none;
+    cursor: grab
+}
+
+#camCanvas {
+    max-width: 100%;
+    max-height: 100%
+}
+
+#camView::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 33.2%, #fff3 33.2% 33.5%, transparent 33.5% 66.5%, #fff3 66.5% 66.8%, transparent 66.8%), linear-gradient(transparent 33.2%, #fff3 33.2% 33.5%, transparent 33.5% 66.5%, #fff3 66.5% 66.8%, transparent 66.8%)
+}
+
+#camStatus {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    text-align: center;
+    font-size: 13px;
+    text-shadow: 0 1px 4px #000
+}
+
+#camCount {
+    position: absolute;
+    font-size: 110px;
+    font-weight: 200;
+    text-shadow: 0 2px 16px #000
+}
+
+#camFlash {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: 0;
+    pointer-events: none
+}
+
+#camFlash.go {
+    animation: camflash .32s ease-out
+}
+
+@keyframes camflash {
+
+    0%,
+    35% {
+        opacity: 1
+    }
+
+    100% {
+        opacity: 0
+    }
+}
+
+.camZoom {
+    position: absolute;
+    z-index: 1;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 22px;
+    background: #0006
+}
+
+.camZoom button {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    background: #0008
+}
+
+.camZoom button.on {
+    color: #ffd60a;
+    transform: scale(1.1)
+}
+
+.camModes {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    padding: 12px 0 6px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .5px
+}
+
+.camModes .on {
+    color: #ffd60a
+}
+
+.camBar {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 26px
+}
+
+#camThumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 9px;
+    background: #1c1c1e center/cover
+}
+
+#camShutter {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    padding: 4px
+}
+
+#camShutter i {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform .12s
+}
+
+#camShutter:active i {
+    transform: scale(.85)
+}
+
+#camFlip {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #1c1c1e;
+    font-size: 24px;
+    transition: transform .35s
+}
+
+#camFlip.turn {
+    transform: rotate(180deg)
+}
+
+#camReview {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    padding: 54px 0 30px;
+    background: #000;
+    animation: camin .2s
+}
+
+#camShot {
+    max-width: 100%;
+    max-height: 500px;
+    object-fit: contain
+}
+
+#camReview p {
+    text-align: center;
+    font-size: 12px;
+    color: #8e8e93
+}
+
+#camReview nav {
+    display: flex;
+    justify-content: space-around;
+    color: #ffd60a
+}
+
+@keyframes camin {
+    from {
+        transform: scale(.8);
+        opacity: 0
+    }
+}
