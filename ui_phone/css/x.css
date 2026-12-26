@@ -1,0 +1,892 @@
+/* aplikasi X: tema gelap ala iOS */
+#screen>#xapp {
+    padding: 0;
+    background: #000;
+    color: #e7e9ea;
+    font-size: 15px;
+    line-height: 1.35;
+    overflow: hidden
+}
+
+.xView {
+    position: absolute;
+    inset: 0;
+    padding: 48px 0 22px;
+    display: flex;
+    flex-direction: column;
+    background: #000
+}
+
+.xSheet {
+    z-index: 5;
+    animation: xUp .28s cubic-bezier(.2, .8, .2, 1)
+}
+
+@keyframes xUp {
+    from { transform: translateY(100%) }
+}
+
+@keyframes xIn {
+    from { transform: translateX(100%) }
+}
+
+#xapp svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none
+}
+
+#xapp input,
+#xapp textarea {
+    font: inherit;
+    color: #e7e9ea;
+    background: none;
+    border: 0;
+    outline: 0;
+    user-select: text
+}
+
+#xapp button:disabled {
+    opacity: .5;
+    cursor: default
+}
+
+.xScroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    touch-action: pan-y;
+    scrollbar-width: none
+}
+
+.xMark {
+    display: inline-flex;
+    justify-content: center
+}
+
+#xapp .xMark svg {
+    width: 28px;
+    height: 28px;
+    stroke-width: 2.8
+}
+
+#xSplash {
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    color: #fff
+}
+
+#xapp #xSplash .xMark svg {
+    width: 70px;
+    height: 70px
+}
+
+.xPill {
+    border-radius: 99px;
+    padding: 7px 17px;
+    font-weight: 700;
+    font-size: 14px
+}
+
+#xapp .xPill.white {
+    background: #eff3f4;
+    color: #0f1419
+}
+
+#xapp .xPill.blue {
+    background: #1d9bf0;
+    color: #fff
+}
+
+#xapp .xPill.line {
+    border: 1px solid #536471
+}
+
+.xPill.wide {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    font-size: 16px
+}
+
+#xapp .xLink {
+    color: #1d9bf0
+}
+
+.xError {
+    color: #f4212e;
+    font-size: 13px;
+    min-height: 18px;
+    padding: 6px 0
+}
+
+.xNote {
+    color: #71767b;
+    font-size: 11.5px
+}
+
+/* sambutan */
+#xOut {
+    padding: 56px 34px 34px;
+    text-align: left
+}
+
+#xOut h1 {
+    margin: auto 0;
+    font-size: 31px;
+    line-height: 1.18;
+    font-weight: 800;
+    letter-spacing: -.5px
+}
+
+#xOut .xNote {
+    margin: 12px 0 26px
+}
+
+/* masuk dan daftar */
+.xTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 46px;
+    padding: 6px 16px;
+    position: relative
+}
+
+.xTop>.xMark,
+.xTop>b {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 17px;
+    white-space: nowrap
+}
+
+.xText {
+    font-size: 16px
+}
+
+.xForm {
+    padding: 14px 28px
+}
+
+.xForm h2 {
+    font-size: 25px;
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 10px
+}
+
+.xForm>p.sub {
+    color: #71767b;
+    font-size: 14px
+}
+
+.xField {
+    position: relative;
+    display: block;
+    margin-top: 20px;
+    border: 1px solid #333639;
+    border-radius: 5px;
+    height: 56px
+}
+
+.xField:focus-within {
+    border: 2px solid #1d9bf0
+}
+
+.xField.bad {
+    border-color: #f4212e
+}
+
+#xapp .xField input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    padding: 20px 40px 0 9px;
+    font-size: 16px
+}
+
+.xField span {
+    position: absolute;
+    left: 10px;
+    top: 17px;
+    color: #71767b;
+    pointer-events: none;
+    transition: .15s
+}
+
+.xField input:focus+span,
+.xField input:not(:placeholder-shown)+span {
+    top: 6px;
+    font-size: 11.5px;
+    color: #1d9bf0
+}
+
+.xField input:disabled {
+    color: #536471 !important
+}
+
+.xField button,
+.xField em {
+    position: absolute;
+    right: 9px;
+    top: 16px;
+    font-style: normal;
+    color: #00ba7c
+}
+
+.xFoot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 18px 12px;
+    border-top: 1px solid #2f3336
+}
+
+/* rangka utama */
+.xHead {
+    border-bottom: 1px solid #2f3336
+}
+
+.xHead .xTop>.xAvatarBtn {
+    display: flex
+}
+
+.xTabs {
+    display: flex
+}
+
+.xTabs button {
+    flex: 1;
+    color: #71767b;
+    font-weight: 500;
+    font-size: 14.5px;
+    padding-top: 9px
+}
+
+.xTabs span {
+    display: inline-block;
+    padding-bottom: 10px;
+    border-bottom: 4px solid transparent;
+    border-radius: 2px
+}
+
+.xTabs .on {
+    color: #e7e9ea;
+    font-weight: 700
+}
+
+.xTabs .on span {
+    border-bottom-color: #1d9bf0
+}
+
+.xBottom {
+    display: flex;
+    border-top: 1px solid #2f3336;
+    padding: 4px 0
+}
+
+.xBottom button {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 9px 0 6px;
+    color: #e7e9ea
+}
+
+#xapp .xBottom .on svg {
+    stroke-width: 3
+}
+
+#xapp .xFab {
+    position: absolute;
+    right: 14px;
+    bottom: 82px;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #1d9bf0;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px #0008
+}
+
+#xapp .xFresh {
+    position: absolute;
+    left: 50%;
+    top: 142px;
+    transform: translateX(-50%);
+    z-index: 2
+}
+
+.avatar.xAv {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-style: normal;
+    font-weight: 700;
+    color: #fff;
+    flex: none
+}
+
+.avatar.xAv.small {
+    width: 30px;
+    height: 30px;
+    font-size: 13px
+}
+
+/* postingan */
+.xTweet {
+    display: flex;
+    gap: 10px;
+    padding: 11px 14px 6px;
+    border-bottom: 1px solid #2f3336;
+    cursor: pointer
+}
+
+.xTweet>div {
+    flex: 1;
+    min-width: 0
+}
+
+.xWho {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    white-space: nowrap;
+    color: #71767b
+}
+
+.xWho b {
+    color: #e7e9ea;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 120px;
+    flex: none
+}
+
+.xWho span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0
+}
+
+.xWho button {
+    margin-left: auto;
+    color: #71767b;
+    padding: 0 2px
+}
+
+.xBodyText {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-top: 2px
+}
+
+.xContext {
+    color: #71767b;
+    font-size: 12.5px;
+    font-weight: 700
+}
+
+.xActs {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px
+}
+
+.xActs button {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #71767b;
+    font-size: 12.5px;
+    min-width: 40px;
+    padding: 3px 0
+}
+
+#xapp .xActs svg {
+    width: 17px;
+    height: 17px
+}
+
+.xActs .like.on {
+    color: #f91880
+}
+
+.xActs .like.on svg {
+    fill: currentColor
+}
+
+.xActs .repost.on {
+    color: #00ba7c
+}
+
+.xActs .mark.on {
+    color: #1d9bf0
+}
+
+.xActs .mark.on svg {
+    fill: currentColor
+}
+
+.xTweet.focus {
+    display: block
+}
+
+.xTweet.focus .xWho {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    margin-left: 10px;
+    vertical-align: top
+}
+
+.xTweet.focus .xBodyText {
+    font-size: 18px;
+    margin-top: 12px
+}
+
+.xTweet.focus time {
+    display: block;
+    color: #71767b;
+    font-size: 13.5px;
+    padding: 12px 0;
+    border-bottom: 1px solid #2f3336
+}
+
+.xTweet.focus .xActs {
+    justify-content: space-around
+}
+
+.xPhotos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 9px;
+    border-radius: 16px;
+    border: 1px solid #2f3336;
+    overflow: hidden
+}
+
+.xPhotos.n1 {
+    grid-template-columns: 1fr
+}
+
+.xPhotos.n3 button:first-child {
+    grid-row: span 2;
+    aspect-ratio: auto
+}
+
+#xapp .xPhotos button,
+#xPreview button,
+#xPickGrid button {
+    position: relative;
+    aspect-ratio: 1;
+    background: #16181c center/cover
+}
+
+.xEmpty {
+    padding: 44px 32px;
+    color: #71767b;
+    text-align: center
+}
+
+.xEmpty b {
+    display: block;
+    color: #e7e9ea;
+    font-size: 23px;
+    line-height: 1.2;
+    margin-bottom: 8px
+}
+
+.xMore {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    color: #1d9bf0
+}
+
+/* cari, orang, notifikasi */
+.xSearch {
+    flex: 1;
+    margin-left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #202327;
+    border-radius: 99px;
+    padding: 8px 13px;
+    color: #71767b
+}
+
+#xapp .xSearch input {
+    width: 100%
+}
+
+#xapp .xSearch svg {
+    width: 17px;
+    height: 17px
+}
+
+.xTitle {
+    padding: 12px 14px 4px;
+    font-size: 19px;
+    font-weight: 800
+}
+
+.xUser {
+    display: flex;
+    gap: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    align-items: flex-start
+}
+
+.xUser>div {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere
+}
+
+.xUser small,
+.xUser b {
+    display: block
+}
+
+.xUser small {
+    color: #71767b;
+    font-size: 13.5px
+}
+
+.xNotif {
+    display: flex;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #2f3336;
+    cursor: pointer
+}
+
+.xNotif>svg {
+    color: #1d9bf0;
+    margin-top: 4px
+}
+
+#xapp .xNotif.t0>svg {
+    color: #f91880;
+    fill: #f91880
+}
+
+#xapp .xNotif.t1>svg {
+    color: #00ba7c
+}
+
+.xNotif>div {
+    min-width: 0;
+    overflow-wrap: anywhere
+}
+
+.xNotif p {
+    margin-top: 6px
+}
+
+.xNotif p.sub {
+    color: #71767b
+}
+
+/* halaman bertumpuk */
+.xPage {
+    z-index: 2;
+    animation: xIn .26s cubic-bezier(.2, .8, .2, 1)
+}
+
+.xPage .xTop {
+    border-bottom: 1px solid #2f3336
+}
+
+.xBack {
+    display: flex
+}
+
+.xReplyBar {
+    margin: 0 14px;
+    padding: 12px 0;
+    border-top: 1px solid #2f3336;
+    color: #71767b;
+    text-align: left
+}
+
+.xBanner {
+    height: 96px;
+    background: #333639
+}
+
+.xProfile {
+    padding: 0 16px 10px
+}
+
+.xProfile .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-top: 10px
+}
+
+.xProfile .avatar.xAv {
+    width: 72px;
+    height: 72px;
+    font-size: 28px;
+    margin-top: -46px;
+    border: 3px solid #000
+}
+
+.xProfile h2 {
+    font-size: 21px;
+    margin-top: 4px;
+    overflow-wrap: anywhere
+}
+
+.xProfile .dim {
+    color: #71767b;
+    font-size: 14px
+}
+
+.xProfile p {
+    margin-top: 9px;
+    overflow-wrap: anywhere
+}
+
+.xProfile p.dim b {
+    color: #e7e9ea;
+    margin-right: 3px
+}
+
+.xProfile p.dim b+span {
+    margin-right: 14px
+}
+
+/* laci samping dan lembar aksi */
+#xDrawer,
+#xActions {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: #5b708366
+}
+
+#xActions {
+    z-index: 7;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end
+}
+
+#xDrawer aside {
+    width: 78%;
+    height: 100%;
+    background: #000;
+    border-right: 1px solid #2f3336;
+    padding: 58px 22px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    animation: xLeft .24s
+}
+
+@keyframes xLeft {
+    from { transform: translateX(-100%) }
+}
+
+#xDrawer h3 {
+    margin-top: 10px;
+    font-size: 17px
+}
+
+#xDrawer small {
+    color: #71767b;
+    font-size: 14px
+}
+
+#xDrawer .item {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    font-size: 19px;
+    font-weight: 700;
+    padding: 15px 0
+}
+
+#xDrawer .out {
+    margin-top: auto
+}
+
+#xActions div {
+    background: #16181c;
+    border-radius: 18px 18px 0 0;
+    padding: 14px 18px 28px;
+    animation: xUp .24s
+}
+
+#xActions p {
+    text-align: center;
+    color: #71767b;
+    font-size: 13px;
+    margin-bottom: 12px
+}
+
+#xActions button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border-radius: 99px;
+    border: 1px solid #536471;
+    font-weight: 700
+}
+
+#xActions button.danger {
+    color: #f4212e
+}
+
+/* komposer */
+.xWrite {
+    display: flex;
+    gap: 10px;
+    padding: 8px 16px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto
+}
+
+.xWrite>div {
+    flex: 1;
+    min-width: 0
+}
+
+#xReplyTo {
+    color: #71767b;
+    font-size: 13.5px;
+    margin-bottom: 6px
+}
+
+#xapp #xText {
+    width: 100%;
+    height: 150px;
+    resize: none;
+    font-size: 18px
+}
+
+#xPreview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px
+}
+
+#xPreview button {
+    border-radius: 14px
+}
+
+#xPreview span,
+#xPickGrid span {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    background: #1d9bf0;
+    font-size: 12px;
+    line-height: 23px
+}
+
+#xCompose .xError {
+    text-align: center
+}
+
+.xTools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border-top: 1px solid #2f3336;
+    color: #1d9bf0
+}
+
+#xAdd {
+    margin-right: auto;
+    display: flex
+}
+
+#xRing {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: conic-gradient(#1d9bf0 var(--p, 0%), #2f3336 0);
+    -webkit-mask: radial-gradient(circle, transparent 8px, #000 9px)
+}
+
+#xLeft {
+    color: #71767b;
+    min-width: 26px
+}
+
+#xPickGrid {
+    flex: 1;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    align-content: start;
+    touch-action: pan-y
+}
+
+#xPickGrid button.on {
+    opacity: .65
+}
+
+#xLight {
+    z-index: 6
+}
+
+#xLightStage {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+#xLightImg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform .2s
+}
+
+#xLightImg.zoom {
+    transform: scale(2.5)
+}
+
+#xLightLoad {
+    position: absolute;
+    font-size: 13px
+}
+
+#xLight footer button {
+    font-size: 30px;
+    width: 40px
+}
