@@ -1,0 +1,187 @@
+#screen>#gallery {
+    padding: 48px 0 26px;
+    background: #000;
+    touch-action: none
+}
+
+#galMain,
+#galViewer {
+    position: absolute;
+    inset: 48px 0 26px;
+    display: flex;
+    flex-direction: column
+}
+
+#galMain header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 6px 14px 10px;
+    row-gap: 6px
+}
+
+#galHome {
+    grid-column: 1/-1;
+    justify-self: start;
+    color: #0a84ff;
+    font-size: 14px
+}
+
+#galMain h2 {
+    font-size: 32px
+}
+
+#galCount {
+    align-self: end;
+    color: #8e8e93;
+    font-size: 12px
+}
+
+#galGrid {
+    flex: 1;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    align-content: start;
+    touch-action: pan-y
+}
+
+#galGrid button {
+    aspect-ratio: 1;
+    background: #1c1c1e center/cover
+}
+
+#galEmpty {
+    padding: 60px 30px;
+    text-align: center;
+    color: #8e8e93;
+    font-size: 14px
+}
+
+#galViewer {
+    animation: camin .2s;
+    background: #000
+}
+
+#galViewer header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 46px;
+    padding: 0 14px;
+    color: #0a84ff;
+    font-size: 14px
+}
+
+#galViewer header p {
+    text-align: center;
+    color: #fff;
+    font-size: 13px
+}
+
+#galViewer header small {
+    display: block;
+    color: #8e8e93;
+    font-size: 11px
+}
+
+#galStage {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+    cursor: grab
+}
+
+#galImg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain
+}
+
+#galLoad {
+    position: absolute;
+    font-size: 13px;
+    text-shadow: 0 1px 4px #000
+}
+
+.galZoom {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding: 8px;
+    font-size: 12px
+}
+
+.galZoom button {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #1c1c1e;
+    font-size: 17px
+}
+
+#galViewer footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 30px 10px;
+    color: #0a84ff
+}
+
+#galPrev,
+#galNext {
+    font-size: 30px;
+    width: 40px
+}
+
+#galViewer button:disabled {
+    opacity: .3
+}
+
+#galDel {
+    color: #ff453a
+}
+
+#galInfo,
+#galConfirm {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border-radius: 16px;
+    background: #2c2c2ef5;
+    font-size: 13px
+}
+
+#galInfo {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 16px;
+    padding: 16px;
+    bottom: 60px
+}
+
+#galInfo dt {
+    color: #8e8e93
+}
+
+#galConfirm {
+    display: flex;
+    flex-direction: column
+}
+
+#galConfirm button {
+    padding: 14px;
+    font-size: 16px;
+    color: #0a84ff
+}
+
+#galConfirm #galYes {
+    color: #ff453a;
+    border-bottom: 1px solid #fff2
+}
