@@ -16,6 +16,7 @@
   <link href="css/whatsapp.css" rel="stylesheet">
   <link href="css/status.css" rel="stylesheet">
   <link href="css/calls.css" rel="stylesheet">
+  <link href="css/vehicle.css" rel="stylesheet">
 </head>
 
 <body>
@@ -71,37 +72,6 @@
         <i id="spinner"></i>
       </section>
 
-      <section id="vehicle" hidden>
-        <nav class="navbar"><button id="back">&#8249; <span id="backLabel">Kembali</span></button><b></b><button
-            id="toHome">Beranda</button></nav>
-        <div id="vehicleStack">
-          <div id="vehicleSearch" class="vehicle-search">
-            <input type="text" id="vehicleSearchInput" placeholder="Cari kendaraan... berdasarkan model atau ID" />
-            <span id="vehicleSearchClear" title="Bersihkan pencarian">✕</span>
-          </div>
-          <div id="vehicleList" class="vehicle-list">
-            <p id="vehicleEmpty" hidden>Anda belum memiliki kendaraan</p>
-            <div id="vehicleSkeleton" hidden>
-              <div class="vehicle-card skeleton"></div>
-              <div class="vehicle-card skeleton"></div>
-              <div class="vehicle-card skeleton"></div>
-              <div class="vehicle-card skeleton"></div>
-            </div>
-          </div>
-        </div>
-        <i id="vehicleSpinner"></i>
-      </section>
-
-      <section id="vehicleDetail" hidden>
-        <nav class="navbar"><button id="back">&#8249; <span id="backLabel">Kembali</span></button><b></b><button
-            id="toHome">Beranda</button></nav>
-        <div id="vehicleDetailContainer">
-          <div id="vehicleDetailHeader" hidden></div>
-          <div id="vehicleDetailContent" hidden></div>
-        </div>
-        <i id="vehicleDetailSpinner" hidden></i>
-      </section>
-
       <section id="chat" hidden></section>
       <div id="waStatus" hidden></div>
 
@@ -152,6 +122,55 @@
         </div>
       </section>
 
+      <section id="xapp" hidden>
+        <div id="xSplash" class="xView"></div>
+        <div id="xOut" class="xView" hidden></div>
+        <div id="xAuth" class="xView xSheet" hidden></div>
+        <div id="xMain" class="xView" hidden></div>
+        <div id="xPages"></div>
+        <div id="xDrawer" hidden></div>
+        <div id="xActions" hidden></div>
+        <div id="xCompose" class="xView xSheet" hidden>
+          <header class="xTop"><button id="xCancel" class="xText">Batal</button><button id="xSend"
+              class="xPill blue">Posting</button></header>
+          <div class="xWrite">
+            <span id="xMeAvatar"></span>
+            <div>
+              <p id="xReplyTo" hidden></p>
+              <textarea id="xText" maxlength="280"></textarea>
+              <div id="xPreview"></div>
+            </div>
+          </div>
+          <p id="xStatus" class="xError"></p>
+          <footer class="xTools"><button id="xAdd" title="Tambah foto"></button><i id="xRing"></i><small
+              id="xLeft">280</small></footer>
+        </div>
+        <div id="xPicker" class="xView xSheet" hidden>
+          <header class="xTop"><button id="xPickCancel" class="xText">Batal</button><b id="xPickCount"></b><button
+              id="xPickDone" class="xPill blue">Tambah</button></header>
+          <div id="xPickGrid"></div>
+        </div>
+        <div id="xLight" class="xView xSheet" hidden>
+          <header class="xTop"><button id="xLightClose" class="xText">Tutup</button><b
+              id="xLightCount"></b><span></span></header>
+          <div id="xLightStage"><img id="xLightImg" alt="Foto" draggable="false">
+            <p id="xLightLoad"></p>
+          </div>
+          <footer class="xTop"><button id="xLightPrev">&#8249;</button><button id="xLightNext">&#8250;</button></footer>
+        </div>
+      </section>
+
+      <section id="vehapp" hidden>
+        <header>
+          <nav><button id="vehHome">&#8249; Beranda</button><button id="vehReload">Muat ulang</button></nav>
+          <h2>Vehicle</h2><small id="vehCount"></small>
+          <input id="vehSearch" type="search" maxlength="32" placeholder="Cari model atau Vehicle ID" autocomplete="off">
+        </header>
+        <div id="vehList"></div>
+        <div id="vehShade" hidden></div>
+        <div id="vehSheet" hidden></div>
+      </section>
+
       <section id="settings" hidden>
         <div id="setView"></div>
       </section>
@@ -195,7 +214,7 @@
               <path d="M7 7l10 10-5 4V3l5 4L7 17" />
             </svg></button></div>
         <span id="netInfo"></span>
-        <label>Kecerangan<input id="brightness" type="range" min="35" max="100" value="100"></label>
+        <label>Kecerahan<input id="brightness" type="range" min="35" max="100" value="100"></label>
         <button id="dnd">Jangan Ganggu</button>
         <button id="wallpaper">Ganti wallpaper</button>
         <button id="ccSettings">Pengaturan</button>
@@ -209,7 +228,6 @@
       <div id="dim"></div>
     </div>
   </div>
-
   <script src="js/bridge.js"></script>
   <script src="js/net.js"></script>
   <script src="js/statusbar.js"></script>
@@ -219,6 +237,7 @@
   <script src="js/call.js"></script>
   <script src="js/app.js"></script>
   <script src="js/gallery.js"></script>
+  <script src="js/vehicle.js"></script>
   <script src="js/camera.js"></script>
   <script src="js/x.js"></script>
   <script src="js/chat.js"></script>
@@ -228,7 +247,6 @@
   <script src="js/wasettings.js"></script>
   <script src="js/settings.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/vehicle.js"></script>
 </body>
 
 </html>

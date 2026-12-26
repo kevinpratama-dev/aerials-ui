@@ -1,6 +1,6 @@
 // sambungan event dari server, dimuat terakhir
 (function () {
-  var $ = Phone.$, NONE = 0, MAIN = 1, APP = 2, CALL = 3, CAMERA = 4, GALLERY = 5, XAPP = 6, CHAT = 7;
+  var $ = Phone.$, NONE = 0, MAIN = 1, APP = 2, CALL = 3, CAMERA = 4, GALLERY = 5, XAPP = 6, CHAT = 7, VEHICLE = 8;
   var shown = NONE, pending = null;
   Phone.open = function (id) {
     if (shown === MAIN) return Phone.launch(id);
@@ -14,7 +14,7 @@
     $('call').hidden = v !== CALL;
     if (v !== APP) { Phone.home.reset(); Phone.app.reset(); } else $('appview').hidden = false;
     if (Number(fresh)) { Phone.nav.lock(); Phone.home.page(0); }
-    if (v === CALL || v === CAMERA || v === GALLERY || v === XAPP || v === CHAT) Phone.nav.closePanels();
+    if (v === CALL || v === CAMERA || v === GALLERY || v === XAPP || v === CHAT || v === VEHICLE) Phone.nav.closePanels();
     Phone.closeAlert();
     if (v !== MAIN) Phone.settings.close();
     Phone.chat.toggle(v === CHAT);
@@ -23,6 +23,7 @@
     Phone.camera.toggle(v === CAMERA);
     Phone.gallery.toggle(v === GALLERY);
     Phone.x.toggle(v === XAPP);
+    Phone.vehicle.toggle(v === VEHICLE);
     if (pending !== null && v === MAIN) Phone.launch(pending);
     if (v !== APP) pending = null;
   }

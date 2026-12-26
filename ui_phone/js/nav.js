@@ -12,7 +12,7 @@ Phone.nav = (function () {
   function home() {
     if (closePanels()) return;
     if (Phone.settings.isOpen()) return Phone.settings.close();
-    if (!$('appview').hidden || !$('camera').hidden || !$('gallery').hidden || !$('xapp').hidden || !$('chat').hidden) return Phone.emit('phone:home');
+    if (!$('appview').hidden || !$('camera').hidden || !$('gallery').hidden || !$('xapp').hidden || !$('chat').hidden || !$('vehapp').hidden) return Phone.emit('phone:home');
     if (!locked() && Phone.home.back()) return;
     if (locked()) unlock(); else Phone.home.page(0);
   }
@@ -24,7 +24,7 @@ Phone.nav = (function () {
   }
   $('screen').addEventListener('pointerdown', function (e) {
     swiped = false;
-    start = e.target.tagName === 'INPUT' || e.target.closest('#appview, #camView, #gallery, #xapp, #chat, #waStatus, #settings, .alertWrap') ? null : { x: e.clientX, y: e.clientY };
+    start = e.target.tagName === 'INPUT' || e.target.closest('#appview, #camView, #gallery, #xapp, #chat, #waStatus, #settings, #vehapp, .alertWrap') ? null : { x: e.clientX, y: e.clientY };
   });
   // Lock Screen mengikuti jari saat digeser ke atas
   window.addEventListener('pointermove', function (e) {

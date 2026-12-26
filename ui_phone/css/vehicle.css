@@ -1,0 +1,305 @@
+#screen>#vehapp {
+    display: flex;
+    flex-direction: column;
+    padding: 50px 0 22px;
+    background: #000
+}
+
+#vehapp header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    row-gap: 8px;
+    padding: 4px 16px 10px
+}
+
+#vehapp header nav {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: space-between;
+    color: #0a84ff;
+    font-size: 15px
+}
+
+#vehapp h2 {
+    font-size: 32px
+}
+
+#vehCount {
+    color: #8e8e93;
+    font-size: 12px;
+    padding-bottom: 6px
+}
+
+#vehSearch,
+.vehInput {
+    grid-column: 1/-1;
+    width: 100%;
+    border: 0;
+    outline: 0;
+    border-radius: 11px;
+    padding: 9px 12px;
+    background: #1c1c1e;
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+    user-select: text
+}
+
+.vehInput {
+    display: block;
+    margin-top: 8px;
+    background: #0006
+}
+
+#vehList {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 2px 16px 16px;
+    touch-action: pan-y
+}
+
+.vehCard {
+    display: block;
+    width: 100%;
+    margin-bottom: 14px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #1c1c1e;
+    text-align: left
+}
+
+.vehPic {
+    position: relative;
+    flex: none;
+    height: 140px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: linear-gradient(#3a3a3c, #232325)
+}
+
+.vehPic svg {
+    width: 96px;
+    fill: #636366
+}
+
+.vehPic img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0
+}
+
+.vehPic.loaded img {
+    opacity: 1
+}
+
+.vehInfo {
+    padding: 10px 14px 12px
+}
+
+.vehInfo b {
+    display: block;
+    font-size: 17px
+}
+
+.vehInfo small,
+.vehSub {
+    display: block;
+    color: #8e8e93;
+    font-size: 12px;
+    margin-top: 2px
+}
+
+.vehPills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px
+}
+
+.vehPill {
+    border-radius: 10px;
+    padding: 3px 9px;
+    background: #3a3a3c;
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 600
+}
+
+.vehPill.on {
+    background: #30d15833;
+    color: #30d158
+}
+
+.vehPill.off {
+    background: #ff9f0a33;
+    color: #ff9f0a
+}
+
+.vehPill.locked {
+    background: #ff453a33;
+    color: #ff6961
+}
+
+.vehPill.rent {
+    background: #0a84ff33;
+    color: #64b5ff
+}
+
+.vehEmpty {
+    padding: 60px 20px;
+    text-align: center;
+    color: #8e8e93;
+    font-size: 14px
+}
+
+#vehShade {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: #0008
+}
+
+#vehSheet {
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: calc(100% - 58px);
+    overflow-y: auto;
+    border-radius: 26px 26px 0 0;
+    padding: 0 16px 34px;
+    background: #161618;
+    touch-action: pan-y;
+    animation: vehUp .3s cubic-bezier(.32, .72, 0, 1)
+}
+
+@keyframes vehUp {
+    from {
+        transform: translateY(60%)
+    }
+}
+
+.vehGrab {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    height: 34px;
+    background: #161618
+}
+
+.vehGrab i {
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    width: 36px;
+    height: 5px;
+    margin-left: -18px;
+    border-radius: 3px;
+    background: #48484a
+}
+
+.vehClose {
+    position: absolute;
+    right: 0;
+    top: 6px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #2c2c2e;
+    font-size: 18px;
+    line-height: 24px
+}
+
+#vehSheet .vehPic {
+    border-radius: 18px;
+    margin-bottom: 10px
+}
+
+#vehSheet h3 {
+    font-size: 24px
+}
+
+#vehSheet h4 {
+    margin: 18px 4px 7px;
+    color: #8e8e93;
+    font-size: 12px;
+    text-transform: uppercase
+}
+
+.vehQuick {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.3fr;
+    gap: 8px;
+    margin-top: 14px
+}
+
+.vehQuick button {
+    border-radius: 14px;
+    padding: 12px 4px;
+    background: #2c2c2e;
+    color: #0a84ff;
+    font-size: 13px;
+    font-weight: 600
+}
+
+.vehGroup {
+    border-radius: 14px;
+    overflow: hidden;
+    background: #232325;
+    margin-top: 8px
+}
+
+.vehGroup>*+* {
+    border-top: 1px solid #ffffff14
+}
+
+.vehFact,
+.vehKey {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    font-size: 14px
+}
+
+.vehKey small {
+    display: block;
+    color: #8e8e93;
+    font-size: 11px
+}
+
+.vehKey small.online {
+    color: #30d158
+}
+
+.vehRow {
+    display: block;
+    width: 100%;
+    padding: 13px 14px;
+    text-align: left;
+    color: #0a84ff;
+    font-size: 15px
+}
+
+.vehDanger {
+    color: #ff453a
+}
+
+.vehNote {
+    padding: 11px 14px;
+    color: #8e8e93;
+    font-size: 12px
+}
+
+#vehapp button:disabled {
+    opacity: .35;
+    cursor: default
+}

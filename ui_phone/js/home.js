@@ -40,8 +40,8 @@ Phone.home = (function () {
     if (id === 1 && Phone.net.airplane()) return Phone.net.check();
     if ([0, 3, 5, 7, 9, 15, 16, 1].indexOf(id) < 0 && !Phone.net.check()) return;
     Phone.app.reset();
-    // Kamera, Gallery, WhatsApp, dan Kontak punya layar sendiri
-    if ([7, 9, 15, 16].indexOf(id) < 0) {
+    // Vehicle, Kamera, Gallery, WhatsApp, dan Kontak punya layar sendiri
+    if ([4, 7, 9, 15, 16].indexOf(id) < 0) {
       Phone.app.theme(APPS[id][4]);
       $('appview').hidden = false;
     }
