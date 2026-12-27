@@ -1,8 +1,8 @@
 /* aplikasi X: tema gelap ala iOS */
 #screen>#xapp {
     padding: 0;
-    background: #000;
-    color: #e7e9ea;
+    background: var(--x-bg);
+    color: var(--x-label);
     font-size: 15px;
     line-height: 1.35;
     overflow: hidden
@@ -14,7 +14,7 @@
     padding: 48px 0 22px;
     display: flex;
     flex-direction: column;
-    background: #000
+    background: var(--x-bg)
 }
 
 .xSheet {
@@ -44,7 +44,7 @@
 #xapp input,
 #xapp textarea {
     font: inherit;
-    color: #e7e9ea;
+    color: var(--x-label);
     background: none;
     border: 0;
     outline: 0;
@@ -79,7 +79,7 @@
     align-items: center;
     justify-content: center;
     gap: 22px;
-    color: #fff
+    color: var(--x-label)
 }
 
 #xapp #xSplash .xMark svg {
@@ -95,12 +95,12 @@
 }
 
 #xapp .xPill.white {
-    background: #eff3f4;
-    color: #0f1419
+    background: var(--x-inv-bg);
+    color: var(--x-inv-fg)
 }
 
 #xapp .xPill.blue {
-    background: #1d9bf0;
+    background: var(--x-tint);
     color: #fff
 }
 
@@ -116,7 +116,7 @@
 }
 
 #xapp .xLink {
-    color: #1d9bf0
+    color: var(--x-tint)
 }
 
 .xError {
@@ -127,7 +127,7 @@
 }
 
 .xNote {
-    color: #71767b;
+    color: var(--x-label-2);
     font-size: 11.5px
 }
 
@@ -184,7 +184,7 @@
 }
 
 .xForm>p.sub {
-    color: #71767b;
+    color: var(--x-label-2);
     font-size: 14px
 }
 
@@ -192,13 +192,13 @@
     position: relative;
     display: block;
     margin-top: 20px;
-    border: 1px solid #333639;
+    border: 1px solid var(--x-line);
     border-radius: 5px;
     height: 56px
 }
 
 .xField:focus-within {
-    border: 2px solid #1d9bf0
+    border: 2px solid var(--x-tint)
 }
 
 .xField.bad {
@@ -217,7 +217,7 @@
     position: absolute;
     left: 10px;
     top: 17px;
-    color: #71767b;
+    color: var(--x-label-2);
     pointer-events: none;
     transition: .15s
 }
@@ -226,7 +226,7 @@
 .xField input:not(:placeholder-shown)+span {
     top: 6px;
     font-size: 11.5px;
-    color: #1d9bf0
+    color: var(--x-tint)
 }
 
 .xField input:disabled {
@@ -247,12 +247,12 @@
     justify-content: space-between;
     align-items: center;
     padding: 10px 18px 12px;
-    border-top: 1px solid #2f3336
+    border-top: 1px solid var(--x-line)
 }
 
 /* rangka utama */
 .xHead {
-    border-bottom: 1px solid #2f3336
+    border-bottom: 1px solid var(--x-line)
 }
 
 .xHead .xTop>.xAvatarBtn {
@@ -265,7 +265,7 @@
 
 .xTabs button {
     flex: 1;
-    color: #71767b;
+    color: var(--x-label-2);
     font-weight: 500;
     font-size: 14.5px;
     padding-top: 9px
@@ -279,17 +279,17 @@
 }
 
 .xTabs .on {
-    color: #e7e9ea;
+    color: var(--x-label);
     font-weight: 700
 }
 
 .xTabs .on span {
-    border-bottom-color: #1d9bf0
+    border-bottom-color: var(--x-tint)
 }
 
 .xBottom {
     display: flex;
-    border-top: 1px solid #2f3336;
+    border-top: 1px solid var(--x-line);
     padding: 4px 0
 }
 
@@ -298,7 +298,7 @@
     display: flex;
     justify-content: center;
     padding: 9px 0 6px;
-    color: #e7e9ea
+    color: var(--x-label)
 }
 
 #xapp .xBottom .on svg {
@@ -312,7 +312,7 @@
     width: 54px;
     height: 54px;
     border-radius: 50%;
-    background: #1d9bf0;
+    background: var(--x-tint);
     color: #fff;
     display: flex;
     align-items: center;
@@ -352,7 +352,7 @@
     display: flex;
     gap: 10px;
     padding: 11px 14px 6px;
-    border-bottom: 1px solid #2f3336;
+    border-bottom: 1px solid var(--x-line);
     cursor: pointer
 }
 
@@ -366,11 +366,11 @@
     gap: 4px;
     align-items: center;
     white-space: nowrap;
-    color: #71767b
+    color: var(--x-label-2)
 }
 
 .xWho b {
-    color: #e7e9ea;
+    color: var(--x-label);
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 120px;
@@ -385,7 +385,7 @@
 
 .xWho button {
     margin-left: auto;
-    color: #71767b;
+    color: var(--x-label-2);
     padding: 0 2px
 }
 
@@ -396,7 +396,7 @@
 }
 
 .xContext {
-    color: #71767b;
+    color: var(--x-label-2);
     font-size: 12.5px;
     font-weight: 700
 }
@@ -411,7 +411,7 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    color: #71767b;
+    color: var(--x-label-2);
     font-size: 12.5px;
     min-width: 40px;
     padding: 3px 0
@@ -435,7 +435,7 @@
 }
 
 .xActs .mark.on {
-    color: #1d9bf0
+    color: var(--x-tint)
 }
 
 .xActs .mark.on svg {
@@ -462,10 +462,10 @@
 
 .xTweet.focus time {
     display: block;
-    color: #71767b;
+    color: var(--x-label-2);
     font-size: 13.5px;
     padding: 12px 0;
-    border-bottom: 1px solid #2f3336
+    border-bottom: 1px solid var(--x-line)
 }
 
 .xTweet.focus .xActs {
@@ -478,7 +478,7 @@
     gap: 2px;
     margin-top: 9px;
     border-radius: 16px;
-    border: 1px solid #2f3336;
+    border: 1px solid var(--x-line);
     overflow: hidden
 }
 
@@ -496,18 +496,18 @@
 #xPickGrid button {
     position: relative;
     aspect-ratio: 1;
-    background: #16181c center/cover
+    background: var(--x-fill) center/cover
 }
 
 .xEmpty {
     padding: 44px 32px;
-    color: #71767b;
+    color: var(--x-label-2);
     text-align: center
 }
 
 .xEmpty b {
     display: block;
-    color: #e7e9ea;
+    color: var(--x-label);
     font-size: 23px;
     line-height: 1.2;
     margin-bottom: 8px
@@ -517,7 +517,7 @@
     display: block;
     width: 100%;
     padding: 14px;
-    color: #1d9bf0
+    color: var(--x-tint)
 }
 
 /* cari, orang, notifikasi */
@@ -527,10 +527,10 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    background: #202327;
+    background: var(--x-field);
     border-radius: 99px;
     padding: 8px 13px;
-    color: #71767b
+    color: var(--x-label-2)
 }
 
 #xapp .xSearch input {
@@ -568,7 +568,7 @@
 }
 
 .xUser small {
-    color: #71767b;
+    color: var(--x-label-2);
     font-size: 13.5px
 }
 
@@ -576,12 +576,12 @@
     display: flex;
     gap: 12px;
     padding: 12px 16px;
-    border-bottom: 1px solid #2f3336;
+    border-bottom: 1px solid var(--x-line);
     cursor: pointer
 }
 
 .xNotif>svg {
-    color: #1d9bf0;
+    color: var(--x-tint);
     margin-top: 4px
 }
 
@@ -604,7 +604,7 @@
 }
 
 .xNotif p.sub {
-    color: #71767b
+    color: var(--x-label-2)
 }
 
 /* halaman bertumpuk */
@@ -614,7 +614,7 @@
 }
 
 .xPage .xTop {
-    border-bottom: 1px solid #2f3336
+    border-bottom: 1px solid var(--x-line)
 }
 
 .xBack {
@@ -624,14 +624,14 @@
 .xReplyBar {
     margin: 0 14px;
     padding: 12px 0;
-    border-top: 1px solid #2f3336;
-    color: #71767b;
+    border-top: 1px solid var(--x-line);
+    color: var(--x-label-2);
     text-align: left
 }
 
 .xBanner {
     height: 96px;
-    background: #333639
+    background: var(--x-line)
 }
 
 .xProfile {
@@ -650,7 +650,7 @@
     height: 72px;
     font-size: 28px;
     margin-top: -46px;
-    border: 3px solid #000
+    border: 3px solid var(--x-bg)
 }
 
 .xProfile h2 {
@@ -660,7 +660,7 @@
 }
 
 .xProfile .dim {
-    color: #71767b;
+    color: var(--x-label-2);
     font-size: 14px
 }
 
@@ -670,7 +670,7 @@
 }
 
 .xProfile p.dim b {
-    color: #e7e9ea;
+    color: var(--x-label);
     margin-right: 3px
 }
 
@@ -679,26 +679,18 @@
 }
 
 /* laci samping dan lembar aksi */
-#xDrawer,
-#xActions {
+#xDrawer {
     position: absolute;
     inset: 0;
     z-index: 4;
     background: #5b708366
 }
 
-#xActions {
-    z-index: 7;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end
-}
-
 #xDrawer aside {
     width: 78%;
     height: 100%;
-    background: #000;
-    border-right: 1px solid #2f3336;
+    background: var(--x-bg);
+    border-right: 1px solid var(--x-line);
     padding: 58px 22px 30px;
     display: flex;
     flex-direction: column;
@@ -716,7 +708,7 @@
 }
 
 #xDrawer small {
-    color: #71767b;
+    color: var(--x-label-2);
     font-size: 14px
 }
 
@@ -731,34 +723,6 @@
 
 #xDrawer .out {
     margin-top: auto
-}
-
-#xActions div {
-    background: #16181c;
-    border-radius: 18px 18px 0 0;
-    padding: 14px 18px 28px;
-    animation: xUp .24s
-}
-
-#xActions p {
-    text-align: center;
-    color: #71767b;
-    font-size: 13px;
-    margin-bottom: 12px
-}
-
-#xActions button {
-    display: block;
-    width: 100%;
-    padding: 12px;
-    margin-top: 8px;
-    border-radius: 99px;
-    border: 1px solid #536471;
-    font-weight: 700
-}
-
-#xActions button.danger {
-    color: #f4212e
 }
 
 /* komposer */
@@ -777,7 +741,7 @@
 }
 
 #xReplyTo {
-    color: #71767b;
+    color: var(--x-label-2);
     font-size: 13.5px;
     margin-bottom: 6px
 }
@@ -807,10 +771,10 @@
     width: 23px;
     height: 23px;
     border-radius: 50%;
-    background: #1d9bf0;
+    background: var(--x-tint);
     font-size: 12px;
-    line-height: 23px
-}
+    line-height: 23px;
+    color: #fff}
 
 #xCompose .xError {
     text-align: center
@@ -821,8 +785,8 @@
     align-items: center;
     gap: 10px;
     padding: 8px 16px;
-    border-top: 1px solid #2f3336;
-    color: #1d9bf0
+    border-top: 1px solid var(--x-line);
+    color: var(--x-tint)
 }
 
 #xAdd {
@@ -834,12 +798,12 @@
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    background: conic-gradient(#1d9bf0 var(--p, 0%), #2f3336 0);
+    background: conic-gradient(var(--x-tint) var(--p, 0%), var(--x-line) 0);
     -webkit-mask: radial-gradient(circle, transparent 8px, #000 9px)
 }
 
 #xLeft {
-    color: #71767b;
+    color: var(--x-label-2);
     min-width: 26px
 }
 

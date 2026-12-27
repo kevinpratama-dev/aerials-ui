@@ -10,9 +10,9 @@ body {
     height: 764px;
     padding: 9px;
     border: 3px solid #77736d;
-    background: #000;
+    background: var(--bg);
     border-radius: 60px;
-    box-shadow: inset 0 0 0 1px #333, 0 24px 60px #000a
+    box-shadow: inset 0 0 0 1px var(--sep), 0 24px 60px #000a
 }
 
 #screen {
@@ -29,7 +29,7 @@ body {
 }
 
 #screen.wp2 {
-    background: radial-gradient(90% 60% at 70% 30%, #4a4d57, #000 75%)
+    background: radial-gradient(90% 60% at 70% 30%, #4a4d57, var(--bg) 75%)
 }
 
 #statusbar {
@@ -58,10 +58,6 @@ body {
 
 button {
     transition: opacity .15s, transform .15s
-}
-
-button:active {
-    opacity: .6
 }
 
 /* lock screen */
@@ -116,7 +112,7 @@ button:active {
 }
 
 #banner .notif {
-    background: #2c2c2ed9
+    background: var(--material)
 }
 
 #banner,
@@ -345,7 +341,7 @@ button:active {
     height: 28px;
     padding: 0 12px;
     border-radius: 14px;
-    background: #2c2c2ed9;
+    background: var(--material);
     font-size: 13px;
     font-weight: 600
 }
@@ -379,7 +375,7 @@ button:active {
     outline: 0;
     border-radius: 12px;
     background: none;
-    color: #fff;
+    color: var(--label);
     font-family: inherit;
     font-size: 30px;
     font-weight: 700;
@@ -547,7 +543,7 @@ button:active {
     left: 16px;
     right: 0;
     bottom: 0;
-    border-bottom: .5px solid #545458a6
+    border-bottom: .5px solid var(--sep)
 }
 
 .item .main small {
@@ -614,16 +610,9 @@ button:active {
     font-size: 14px
 }
 
-@media(prefers-reduced-motion:reduce) {
-    * {
-        animation: none !important;
-        transition: none !important
-    }
-}
-
 /* konektivitas */
 #airIcon {
-    fill: #fff
+    fill: currentColor
 }
 
 #netType {
@@ -646,7 +635,7 @@ button:active {
     gap: 10px;
     padding: 12px;
     border-radius: 32px;
-    background: #ffffff1f
+    background: var(--sep)
 }
 
 #controlCenter .conn button {
@@ -666,26 +655,26 @@ button:active {
 }
 
 #controlCenter .conn button.on {
-    background: #0a84ff
-}
+    background: var(--tint);
+    color: #fff}
 
 #controlCenter .conn [data-net=airplane].on {
     background: #ff9500
 }
 
 #controlCenter .conn [data-net=data].on {
-    background: #30d158
-}
+    background: var(--green);
+    color: #fff}
 
 #screen.offline #xapp::after {
     content: "Tidak ada koneksi internet";
     position: absolute;
     inset: 50px 0 30px;
     z-index: 9;
-    background: #000;
+    background: var(--bg);
     display: grid;
     place-items: center;
-    color: #8e8e93
+    color: var(--label-2)
 }
 
 #screen.airplane #xapp::after {
@@ -712,7 +701,8 @@ button:active {
 
 #bars i {
     width: 3px;
-    background: #fff5;
+    background: currentColor;
+    opacity: .35;
     border-radius: 1px;
     height: 4px
 }
@@ -730,7 +720,8 @@ button:active {
 }
 
 #bars i.on {
-    background: #fff
+    opacity: 1;
+    background: currentColor
 }
 
 #screen.airplane #bars {

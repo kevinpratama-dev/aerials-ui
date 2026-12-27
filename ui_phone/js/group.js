@@ -115,7 +115,7 @@ Phone.group = (function () {
   function photoForm(op, id) {
     var m = ui.modal('Choose photo', true), box = el('div', 'wa-scroll', m.body), grid = el('div', 'wa-grid', box);
     ui.group(box, [['Remove photo', function () { if (act(op, id, 0)) m.wrap.close(); }, 'danger']]);
-    var note = el('p', 'wa-empty', box, 'Loading…');
+    var note = Phone.loading(box);
     Phone.gallery.list(function (ids) {
       note.textContent = ids.length ? '' : 'Belum ada foto. Ambil foto lewat Kamera.';
       ids.forEach(function (photo) {
@@ -351,7 +351,7 @@ Phone.group = (function () {
   function drawInfo(s) {
     var i = info[cur], h = ui.nav(s, 'Group info', function () { back('ginfo'); });
     var box = el('div', 'wa-scroll', s);
-    if (!i) return el('p', 'wa-empty', box, 'Loading…');
+    if (!i) return Phone.loading(box);
     var role = i.role, canEdit = i.kind === 0 && (role > 0 || !(i.flags & 2));
     if (canEdit) el('button', 'wa-text', h, 'Edit').onclick = function () {
       ui.menu([['Edit name and description', function () {
@@ -384,7 +384,7 @@ Phone.group = (function () {
   }
   function drawCommunity(s) {
     var h = ui.nav(s, 'Community info', function () { back('gcom'); }), box = el('div', 'wa-scroll', s);
-    if (!com || com.id !== curCom) return el('p', 'wa-empty', box, 'Loading…');
+    if (!com || com.id !== curCom) return Phone.loading(box);
     var c = com, admin = c.role > 0;
     if (admin) el('button', 'wa-text', h, 'Edit').onclick = function () {
       ui.menu([['Edit name and description', function () {

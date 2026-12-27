@@ -1,0 +1,548 @@
+/* komponen global bersama; dimuat terakhir */
+
+/* umpan balik sentuh (memakai scale agar tidak menimpa transform) */
+#screen button {
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity .15s, scale .18s var(--ease), background-color .2s, color .2s, transform .3s var(--ease)
+}
+
+#screen button:not(.app):active:not(:disabled) {
+    opacity: .65;
+    scale: .96
+}
+
+/* baris daftar disorot, bukan mengecil */
+#screen button.item:active,
+#screen button.vehRow:active,
+#screen button.wa-row:active,
+#screen button.st-row:active {
+    scale: 1;
+    opacity: 1;
+    background-color: var(--surface-2)
+}
+
+#screen button:disabled {
+    cursor: default
+}
+
+#screen button:focus-visible {
+    outline: 2px solid var(--tint);
+    outline-offset: -2px
+}
+
+#screen input,
+#screen textarea {
+    color: var(--label);
+    user-select: text
+}
+
+#screen ::placeholder {
+    color: var(--label-2)
+}
+
+#screen #waStatus .st-input::placeholder {
+    color: #fff8
+}
+
+/* identitas warna per aplikasi */
+#chat,
+#waStatus,
+#call {
+    --tint: var(--wa-tint)
+}
+
+#xapp {
+    --tint: var(--x-tint)
+}
+
+/* status bar & home bar */
+#screen>#statusbar,
+#screen>#homebar {
+    color: #fff;
+    transition: color .25s
+}
+
+#screen.light.litbar>#statusbar,
+#screen.light.litbar>#homebar {
+    color: #000
+}
+
+#homebar::after {
+    opacity: .9
+}
+
+/* tombol kembali */
+.iosBack::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin: 0 4px 0 3px;
+    border-left: 2.5px solid currentColor;
+    border-bottom: 2.5px solid currentColor;
+    border-radius: 1px;
+    transform: rotate(45deg)
+}
+
+/* tab bar */
+#screen .wa-tabs,
+#screen .tabs,
+#screen .xBottom {
+    background: var(--bar);
+    border-top: .5px solid var(--sep);
+    backdrop-filter: blur(20px)
+}
+
+#screen .wa-tabs button,
+#screen .tabs button {
+    min-height: 46px;
+    font-size: 10px;
+    font-weight: 500
+}
+
+#screen .wa-tabs .on {
+    color: var(--wa-tint)
+}
+
+#screen .wa-tabs .wa-badge {
+    color: #000
+}
+
+/* tombol utama */
+#screen .cta,
+#screen .uiButton {
+    background: var(--tint);
+    color: #fff;
+    font-weight: 600
+}
+
+/* alert */
+.alertWrap {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    display: grid;
+    place-items: center;
+    padding: 36px;
+    background: rgba(0, 0, 0, .4);
+    animation: uiFade .2s
+}
+
+.alert {
+    width: 100%;
+    max-width: 280px;
+    max-height: 520px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--r-l);
+    background: var(--material);
+    backdrop-filter: blur(30px) saturate(1.8);
+    box-shadow: var(--shadow);
+    text-align: center;
+    animation: uiPop .25s var(--ease)
+}
+
+.alert>b {
+    padding: 19px 16px 4px;
+    font-size: 17px
+}
+
+.alertText {
+    overflow-y: auto;
+    padding: 0 16px 17px;
+    font-size: 13px;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere
+}
+
+.alert nav {
+    display: flex;
+    border-top: .5px solid var(--sep)
+}
+
+.alert nav.stacked {
+    flex-direction: column
+}
+
+#screen .alert nav button {
+    flex: 1;
+    min-height: 44px;
+    color: var(--tint);
+    font-size: 17px
+}
+
+#screen .alert nav button:active {
+    scale: 1;
+    opacity: 1;
+    background: var(--sep)
+}
+
+.alert nav button+button {
+    border-left: .5px solid var(--sep)
+}
+
+.alert nav.stacked button+button {
+    border-left: 0;
+    border-top: .5px solid var(--sep)
+}
+
+#screen .alert nav .bold {
+    font-weight: 600
+}
+
+#screen .alert nav .danger {
+    color: var(--red);
+    font-weight: 600
+}
+
+/* action sheet & context menu */
+.actWrap {
+    position: absolute;
+    inset: 0;
+    z-index: 14;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 8px 24px;
+    background: rgba(0, 0, 0, .4);
+    animation: uiFade .2s
+}
+
+.actSheet {
+    animation: uiUp .34s var(--ease)
+}
+
+.actGroup,
+#screen .actCancel {
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--material);
+    backdrop-filter: blur(30px) saturate(1.8)
+}
+
+.actGroup {
+    max-height: 430px;
+    overflow-y: auto
+}
+
+.actTitle {
+    padding: 14px 16px;
+    color: var(--label-2);
+    font-size: 13px;
+    text-align: center;
+    border-bottom: .5px solid var(--sep)
+}
+
+#screen .actGroup button,
+#screen .actCancel {
+    display: block;
+    width: 100%;
+    min-height: 56px;
+    color: var(--tint);
+    font-size: 19px
+}
+
+.actGroup button+button {
+    border-top: .5px solid var(--sep)
+}
+
+#screen .actCancel {
+    margin-top: 8px;
+    font-weight: 600
+}
+
+#screen .actWrap button:active {
+    scale: 1
+}
+
+#screen .actWrap button.danger {
+    color: var(--red)
+}
+
+.actWrap.context {
+    display: block;
+    padding: 0;
+    background: rgba(0, 0, 0, .25);
+    backdrop-filter: blur(8px)
+}
+
+.actWrap.context .actSheet {
+    position: absolute;
+    width: 220px;
+    box-shadow: var(--shadow);
+    border-radius: 14px;
+    animation: uiPop .22s var(--ease)
+}
+
+#screen .actWrap.context .actGroup button {
+    min-height: 44px;
+    padding: 0 16px;
+    text-align: left;
+    color: var(--label);
+    font-size: 16px
+}
+
+#screen .actWrap.context button.danger {
+    color: var(--red)
+}
+
+/* grabber sheet yang bisa ditarik turun */
+.grab {
+    cursor: grab;
+    touch-action: none
+}
+
+.wa-modal>.grab {
+    position: relative;
+    padding-top: 14px
+}
+
+.wa-modal>.grab::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    width: 36px;
+    height: 5px;
+    margin-left: -18px;
+    border-radius: 3px;
+    background: var(--fill)
+}
+
+/* toast */
+#toast {
+    position: absolute;
+    z-index: 16;
+    left: 30px;
+    right: 30px;
+    bottom: 74px;
+    padding: 11px 16px;
+    border-radius: 22px;
+    background: var(--material);
+    backdrop-filter: blur(30px);
+    box-shadow: var(--shadow);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    translate: 0 12px;
+    transition: opacity .25s, translate .35s var(--ease)
+}
+
+#toast.show {
+    opacity: 1;
+    translate: 0 0
+}
+
+/* notifikasi */
+#screen .notif {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    color: var(--label);
+    touch-action: pan-y;
+    transition: translate .25s var(--ease), opacity .25s, scale .18s;
+    animation: uiDrop .35s var(--ease)
+}
+
+#screen .notif:active {
+    scale: .98
+}
+
+.notif>.icon {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--r-s)
+}
+
+.notif>div {
+    flex: 1;
+    min-width: 0
+}
+
+#screen #banner .notif {
+    background: var(--material);
+    box-shadow: var(--shadow)
+}
+
+#screen.light #lock .notif,
+#screen.light .panel .notif {
+    background: #d8d8e040
+}
+
+.ncHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center
+}
+
+#screen .ncHead button {
+    padding: 4px 12px;
+    border-radius: 14px;
+    background: #ffffff26;
+    font-size: 12px;
+    font-weight: 600
+}
+
+#notifCenter:not(.has) .ncHead button {
+    visibility: hidden
+}
+
+/* loading, kosong, error */
+.uiState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    grid-column: 1/-1;
+    padding: 44px 28px;
+    color: var(--label-2);
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: center;
+    animation: uiFade .25s
+}
+
+.uiState:empty {
+    display: none
+}
+
+.uiState b {
+    color: var(--label);
+    font-size: 17px
+}
+
+.uiState.error::before {
+    content: "!";
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--red);
+    color: #fff;
+    font: 700 26px/44px var(--font)
+}
+
+#screen .uiButton {
+    min-height: 36px;
+    padding: 0 18px;
+    border-radius: 18px
+}
+
+.uiSpin {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2.5px solid var(--sep);
+    border-top-color: var(--label-2);
+    animation: spin .7s linear infinite
+}
+
+.skeleton i {
+    background: var(--surface)
+}
+
+/* appview */
+#screen #spinner {
+    border-color: var(--sep);
+    border-top-color: var(--label)
+}
+
+#screen .group,
+#screen .field,
+#screen .vehCard {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .06)
+}
+
+#screen .set input[type=range] {
+    accent-color: var(--tint);
+    height: 28px
+}
+
+/* pilihan tampilan */
+#screen .pick {
+    color: var(--tint)
+}
+
+/* haptic visual */
+#phone.hap-tick {
+    animation: hapTick .12s
+}
+
+#phone.hap-error {
+    animation: hapError .36s
+}
+
+@keyframes hapTick {
+    50% {
+        translate: 0 1.5px
+    }
+}
+
+@keyframes hapError {
+    20%,
+    60% {
+        translate: -5px 0
+    }
+
+    40%,
+    80% {
+        translate: 5px 0
+    }
+}
+
+@keyframes uiFade {
+    from {
+        opacity: 0
+    }
+}
+
+@keyframes uiPop {
+    from {
+        scale: 1.1;
+        opacity: 0
+    }
+}
+
+@keyframes uiUp {
+    from {
+        transform: translateY(105%)
+    }
+}
+
+@keyframes uiDrop {
+    from {
+        opacity: 0;
+        transform: translateY(-10px)
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    * {
+        animation: none !important;
+        transition: none !important
+    }
+}
+
+/* judul besar & kolom isian appview */
+#screen #appview h2 {
+    color: var(--label)
+}
+
+#screen .field input,
+#screen .field textarea {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: none;
+    font: 17px var(--font)
+}
+
+#screen .iosBack {
+    min-width: 36px;
+    min-height: 32px;
+    text-align: left
+}

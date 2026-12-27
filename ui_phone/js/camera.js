@@ -104,11 +104,44 @@ Phone.camera = (function () {
   function select(sel, el) {
     Phone.all(sel).forEach(function (b) { b.classList.toggle('on', b === el); });
   }
+  // indeks = id pose di PhonePoses (phone_cef.inc)
+  var POSES = ['Normal', 'Peace', 'Selfie', 'Smile', 'Thumbs Up', 'Crossed Arms', 'Casual',
+    'Lambai', 'Gang Sign', 'Joget', 'Bersandar', 'Duduk'], CUSTOM = 7, pose = 0;
+  var chips = POSES.map(function (name, id) {
+    var b = Phone.el('button', '', $(id < CUSTOM ? 'camPoseList' : 'camCustom'), name);
+    b.onclick = function () { if (!busy) Phone.emit('phone:campose', id); };
+    return b;
+  });
+  var custom = Phone.el('button', '', $('camPoseList'), 'Custom Pose');
+  custom.onclick = function () { $('camCustom').hidden = !$('camCustom').hidden; };
+  function mark() {
+    chips.forEach(function (b, id) { b.classList.toggle('on', id === pose); });
+    custom.classList.toggle('on', pose >= CUSTOM);
+  }
+  function poses(show) {
+    $('camPoses').hidden = !show;
+    $('camPoseBtn').classList.toggle('on', show);
+    document.querySelector('.camZoom').hidden = show;
+  }
+  function side(front) {
+    if (front === selfie) return;
+    selfie = front;
+    $('camFlip').classList.toggle('turn', front);
+    var v = $('camView');
+    v.classList.remove('swap');
+    void v.offsetWidth;
+    v.classList.add('swap');
+  }
   function reset() {
     selfie = false; mode = 'photo'; zoom = 1; delay = 0; busy = false; drag = null;
     stopCount();
     clearTimeout(watch);
     forget();
+    pose = 0;
+    mark();
+    poses(false);
+    $('camCustom').hidden = true;
+    $('camFlip').classList.remove('turn');
     select('[data-zoom]', document.querySelector('[data-zoom="1"]'));
     select('[data-mode]', document.querySelector('[data-mode="photo"]'));
     $('camTimer').textContent = 'Timer Off';
@@ -142,11 +175,17 @@ Phone.camera = (function () {
   };
   $('camFlip').onclick = function () {
     if (busy) return;
-    selfie = !selfie;
-    this.classList.toggle('turn', selfie);
+    side(!selfie);
     Phone.emit('phone:camside', selfie ? 1 : 0);
   };
   $('camShutter').onclick = shutter;
+  $('camPoseBtn').onclick = function () { poses($('camPoses').hidden); };
+  Phone.on('cam:state', function (front, id) {
+    if (!open) return;
+    side(!!Number(front));
+    pose = Number(id);
+    mark();
+  });
   $('camClose').onclick = function () { Phone.emit('phone:home'); };
   $('camThumb').onclick = function () { if (url) $('camReview').hidden = false; };
   $('camDone').onclick = function () { $('camReview').hidden = true; };

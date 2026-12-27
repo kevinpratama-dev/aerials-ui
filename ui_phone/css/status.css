@@ -6,8 +6,8 @@
     display: flex;
     flex-direction: column;
     padding: 48px 0 28px;
-    background: #0b0b0c;
-    color: #f7f8fa;
+    background: var(--wa-bg);
+    color: var(--label);
     font-family: -apple-system, "SF Pro Text", Inter, "Helvetica Neue", Arial, sans-serif
 }
 
@@ -25,7 +25,7 @@
     font-family: inherit;
     border: 0;
     outline: 0;
-    color: #fff
+    color: var(--label)
 }
 
 .st-head {
@@ -39,7 +39,7 @@
 .st-back {
     min-width: 30px;
     font-size: 24px;
-    color: #21c063
+    color: var(--wa-tint)
 }
 
 .st-title {
@@ -79,7 +79,7 @@
     display: block;
     font-size: 11px;
     font-weight: 400;
-    color: #c8cfd2
+    color: var(--wa-label-2)
 }
 
 .st-scroll {
@@ -96,14 +96,14 @@
 .st-empty {
     padding: 28px 24px;
     text-align: center;
-    color: #8d9598;
+    color: var(--wa-label-2);
     font-size: 14px
 }
 
 .st-note {
     padding: 14px 20px;
     text-align: center;
-    color: #8d9598;
+    color: var(--wa-label-2);
     font-size: 12px
 }
 
@@ -148,7 +148,7 @@
 }
 
 .st-ring circle.new {
-    stroke: #21c063
+    stroke: var(--wa-tint)
 }
 
 .st-ring circle.old {
@@ -175,8 +175,8 @@
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    border: 2px solid #0b0b0c;
-    background: #21c063;
+    border: 2px solid var(--wa-bg);
+    background: var(--wa-tint);
     color: #000;
     font-style: normal;
     font-weight: 700;
@@ -199,7 +199,7 @@
 
 .st-text small {
     margin-top: 3px;
-    color: #8d9598;
+    color: var(--wa-label-2);
     font-size: 13px
 }
 
@@ -230,8 +230,8 @@
     flex: 1;
     padding: 9px;
     border-radius: 18px;
-    background: #1f2123;
-    color: #21c063;
+    background: var(--wa-field);
+    color: var(--wa-tint);
     font-size: 13px
 }
 
@@ -242,16 +242,16 @@
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: #21c063
-}
+    background: var(--wa-tint);
+    color: #fff}
 
 /* tombol, sheet */
 #waStatus .st-primary {
     margin: 8px 16px;
     padding: 11px 22px;
     border-radius: 22px;
-    background: #21c063;
-    color: #0b0b0c;
+    background: var(--wa-tint);
+    color: var(--wa-bg);
     font-weight: 600
 }
 
@@ -275,7 +275,7 @@
     max-height: 65%;
     padding: 8px 8px 34px;
     border-radius: 16px 16px 0 0;
-    background: #1a1c1d;
+    background: var(--wa-surface);
     animation: waUp .3s cubic-bezier(.32, .72, 0, 1)
 }
 
@@ -283,26 +283,9 @@
     margin: 8px 12px
 }
 
-#waStatus .st-item {
-    display: block;
-    width: 100%;
-    padding: 14px;
-    font-size: 17px;
-    border-bottom: .5px solid #333
-}
-
-#waStatus .st-item.danger {
-    color: #ff453a
-}
-
-#waStatus .st-item.st-cancel {
-    border: 0;
-    font-weight: 600
-}
-
 /* viewer + preview */
 #waStatus.st-viewer {
-    background: #000
+    background: var(--bg)
 }
 
 .st-bars {
@@ -399,7 +382,7 @@
 }
 
 .st-edit .st-head .st-back {
-    color: #fff
+    color: var(--label)
 }
 
 #waStatus .st-tool {
@@ -434,7 +417,7 @@
     margin: 6px 12px 0;
     padding: 11px 14px;
     border-radius: 20px;
-    background: #1f2123;
+    background: var(--wa-field);
     font-size: 15px
 }
 
@@ -457,7 +440,7 @@
     grid-template-columns: repeat(8, 1fr);
     max-height: 150px;
     overflow-y: auto;
-    background: #121314
+    background: var(--wa-bar)
 }
 
 #waStatus .st-emoji button {
@@ -489,7 +472,7 @@
 
 #waStatus .st-grid button {
     aspect-ratio: 1;
-    background: #1f2123 center/cover
+    background: var(--wa-field) center/cover
 }
 
 /* privasi */
@@ -500,7 +483,7 @@
     width: 100%;
     padding: 14px 16px;
     text-align: left;
-    border-bottom: .5px solid #2a2d2f
+    border-bottom: .5px solid var(--sep)
 }
 
 .st-option::before {
@@ -509,11 +492,11 @@
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    border: 2px solid #8d9598
+    border: 2px solid var(--wa-label-2)
 }
 
 .st-option.on::before {
-    border: 5px solid #21c063
+    border: 5px solid var(--wa-tint)
 }
 
 .st-option span {
@@ -521,14 +504,14 @@
 }
 
 .st-option small {
-    color: #21c063;
+    color: var(--wa-tint);
     font-size: 12px
 }
 
 .st-row.on::after {
     content: "✓";
     flex: none;
-    color: #21c063;
+    color: var(--wa-tint);
     font-size: 20px;
     font-weight: 700
 }

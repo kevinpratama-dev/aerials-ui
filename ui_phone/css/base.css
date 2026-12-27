@@ -116,13 +116,13 @@ button {
 #statusbar svg {
     width: 15px;
     height: 11px;
-    fill: #fff
+    fill: currentColor
 }
 
 #battery {
     width: 23px;
     height: 11px;
-    border: 1px solid #fffa;
+    border: 1px solid currentColor;
     border-radius: 3px;
     padding: 1px
 }
@@ -131,7 +131,7 @@ button {
     display: block;
     height: 100%;
     border-radius: 1px;
-    background: #fff
+    background: currentColor
 }
 
 #battery.low b {
@@ -165,7 +165,7 @@ button {
     bottom: 8px;
     height: 5px;
     border-radius: 3px;
-    background: #fffd
+    background: currentColor
 }
 
 #dim {

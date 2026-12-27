@@ -2,7 +2,7 @@
     display: flex;
     flex-direction: column;
     padding: 50px 0 22px;
-    background: #000
+    background: var(--bg)
 }
 
 #vehapp header {
@@ -17,7 +17,7 @@
     grid-column: 1/-1;
     display: flex;
     justify-content: space-between;
-    color: #0a84ff;
+    color: var(--tint);
     font-size: 15px
 }
 
@@ -26,7 +26,7 @@
 }
 
 #vehCount {
-    color: #8e8e93;
+    color: var(--label-2);
     font-size: 12px;
     padding-bottom: 6px
 }
@@ -39,8 +39,8 @@
     outline: 0;
     border-radius: 11px;
     padding: 9px 12px;
-    background: #1c1c1e;
-    color: #fff;
+    background: var(--surface);
+    color: var(--label);
     font: inherit;
     font-size: 15px;
     user-select: text
@@ -66,7 +66,7 @@
     margin-bottom: 14px;
     border-radius: 20px;
     overflow: hidden;
-    background: #1c1c1e;
+    background: var(--surface);
     text-align: left
 }
 
@@ -77,7 +77,7 @@
     display: grid;
     place-items: center;
     overflow: hidden;
-    background: linear-gradient(#3a3a3c, #232325)
+    background: linear-gradient(var(--fill), var(--surface))
 }
 
 .vehPic svg {
@@ -110,7 +110,7 @@
 .vehInfo small,
 .vehSub {
     display: block;
-    color: #8e8e93;
+    color: var(--label-2);
     font-size: 12px;
     margin-top: 2px
 }
@@ -125,7 +125,7 @@
 .vehPill {
     border-radius: 10px;
     padding: 3px 9px;
-    background: #3a3a3c;
+    background: var(--fill);
     font-size: 11px;
     font-style: normal;
     font-weight: 600
@@ -133,7 +133,7 @@
 
 .vehPill.on {
     background: #30d15833;
-    color: #30d158
+    color: var(--green)
 }
 
 .vehPill.off {
@@ -154,7 +154,7 @@
 .vehEmpty {
     padding: 60px 20px;
     text-align: center;
-    color: #8e8e93;
+    color: var(--label-2);
     font-size: 14px
 }
 
@@ -175,7 +175,7 @@
     overflow-y: auto;
     border-radius: 26px 26px 0 0;
     padding: 0 16px 34px;
-    background: #161618;
+    background: var(--sheet);
     touch-action: pan-y;
     animation: vehUp .3s cubic-bezier(.32, .72, 0, 1)
 }
@@ -191,7 +191,7 @@
     top: 0;
     z-index: 4;
     height: 34px;
-    background: #161618
+    background: var(--sheet)
 }
 
 .vehGrab i {
@@ -212,7 +212,7 @@
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    background: #2c2c2e;
+    background: var(--surface-2);
     font-size: 18px;
     line-height: 24px
 }
@@ -228,7 +228,7 @@
 
 #vehSheet h4 {
     margin: 18px 4px 7px;
-    color: #8e8e93;
+    color: var(--label-2);
     font-size: 12px;
     text-transform: uppercase
 }
@@ -243,8 +243,8 @@
 .vehQuick button {
     border-radius: 14px;
     padding: 12px 4px;
-    background: #2c2c2e;
-    color: #0a84ff;
+    background: var(--surface-2);
+    color: var(--tint);
     font-size: 13px;
     font-weight: 600
 }
@@ -252,12 +252,12 @@
 .vehGroup {
     border-radius: 14px;
     overflow: hidden;
-    background: #232325;
+    background: var(--surface);
     margin-top: 8px
 }
 
 .vehGroup>*+* {
-    border-top: 1px solid #ffffff14
+    border-top: 1px solid var(--sep)
 }
 
 .vehFact,
@@ -272,12 +272,12 @@
 
 .vehKey small {
     display: block;
-    color: #8e8e93;
+    color: var(--label-2);
     font-size: 11px
 }
 
 .vehKey small.online {
-    color: #30d158
+    color: var(--green)
 }
 
 .vehRow {
@@ -285,17 +285,17 @@
     width: 100%;
     padding: 13px 14px;
     text-align: left;
-    color: #0a84ff;
+    color: var(--tint);
     font-size: 15px
 }
 
 .vehDanger {
-    color: #ff453a
+    color: var(--red)
 }
 
 .vehNote {
     padding: 11px 14px;
-    color: #8e8e93;
+    color: var(--label-2);
     font-size: 12px
 }
 

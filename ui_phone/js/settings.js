@@ -1,7 +1,7 @@
 // aplikasi Settings. Preferensi disimpan di localStorage (per komputer pemain)
 Phone.settings = (function () {
   var $ = Phone.$, el = Phone.el, root = $('settings'), view = $('setView'), path = [], query = '', audio;
-  var DEF = { bold: 0, still: 0, solid: 0, noPreview: 0, noNumber: 0, percent: 0, noBanner: 0, click: 0 }, pref = {};
+  var DEF = { bold: 0, still: 0, solid: 0, noPreview: 0, noNumber: 0, percent: 0, noBanner: 0, click: 0, light: 0 }, pref = {};
   try { pref = JSON.parse(localStorage.getItem('phoneSettings')) || {}; } catch (e) {}
   function apply() {
     Object.keys(DEF).forEach(function (k) { $('screen').classList.toggle(k, !!pref[k]); });
@@ -24,6 +24,9 @@ Phone.settings = (function () {
   // baris: ['nav', id, ikon] | ['sw', label, baca, ubah] | ['info', label, nilai] | ['act', label, fungsi, warna]
   function toggle(label, key, invert) {
     return ['sw', label, function () { return !!pref[key] !== !!invert; }, function () { pref[key] = pref[key] ? 0 : 1; apply(); }];
+  }
+  function theme(label, light) {
+    return ['pick', label, function () { return !!pref.light === !!light; }, function () { pref.light = light; apply(); draw(); }];
   }
   var dnd = ['sw', 'Jangan Ganggu', function () { return $('dnd').classList.contains('on'); }, function () { $('dnd').click(); }];
   function netSwitch(label, key) {
@@ -48,6 +51,7 @@ Phone.settings = (function () {
     ]; },
     sound: function () { return [{ rows: [toggle('Suara Ketukan', 'click')], foot: 'Bunyi klik saat menyentuh tombol ponsel.' }]; },
     display: function () { return [
+      { head: 'Tampilan', rows: [theme('Terang', 1), theme('Gelap', 0)] },
       { head: 'Kecerahan', rows: [['range']] },
       { head: 'Teks & Gerakan', rows: [toggle('Teks Tebal', 'bold'), toggle('Kurangi Gerakan', 'still'), toggle('Kurangi Transparansi', 'solid')] }
     ]; },
@@ -98,9 +102,13 @@ Phone.settings = (function () {
     if (r[0] === 'nav') { el('i', 'chev', b); b.onclick = function () { go(r[1]); }; }
     if (r[0] === 'info') el('em', '', b, r[2]);
     if (r[0] === 'act') { main.style.color = r[3] || '#0a84ff'; b.onclick = r[2]; }
+    if (r[0] === 'pick') {
+      if (r[2]()) el('i', 'pick', b, '\u2713');
+      b.onclick = function () { Phone.haptic(); r[3](); };
+    }
     if (r[0] === 'sw') {
       el('i', 'sw', b); b.classList.toggle('on', r[2]());
-      b.onclick = function () { r[3](); b.classList.toggle('on', r[2]()); };
+      b.onclick = function () { Phone.haptic(); r[3](); b.classList.toggle('on', r[2]()); };
     }
   }
   function body(box, id) {
@@ -116,7 +124,7 @@ Phone.settings = (function () {
           b.onclick = function () { query = ''; go(p); };
         });
       });
-      if (!found.firstChild) { found.className = 'empty'; found.textContent = 'Tidak ada hasil'; }
+      if (!found.firstChild) { box.textContent = ''; Phone.state(box, 'empty', 'Tidak ada hasil', 'Coba kata lain.'); }
       return;
     }
     PAGES[id]().forEach(function (g) {
@@ -140,7 +148,8 @@ Phone.settings = (function () {
     var id = path[path.length - 1] || 'root', prev = path[path.length - 2] || 'root';
     view.textContent = ''; view.className = ''; view.scrollTop = 0;
     var head = el('header', id === 'root' ? '' : 'sub', view), box;
-    if (id !== 'root') el('button', '', head, '\u2039 ' + (TITLE[prev] || 'Pengaturan')).onclick = back;
+    if (id !== 'root') // judul panjang: tombol kembali dipendekkan agar tidak bertumpuk
+      el('button', 'iosBack', head, TITLE[id].length > 12 ? '' : TITLE[prev] || 'Pengaturan').onclick = back;
     el('span', '', head, TITLE[id] || 'Pengaturan');
     if (id === 'root') {
       el('h1', '', view, 'Pengaturan');
@@ -174,7 +183,7 @@ Phone.settings = (function () {
   });
   apply();
   return {
-    open: function () { path = []; query = ''; root.hidden = false; draw(); },
+    open: function (page) { path = page ? [page] : []; query = ''; root.hidden = false; draw(); },
     close: close,
     isOpen: function () { return !root.hidden; },
     refresh: function () { if (!root.hidden && !query && path[path.length - 1] !== 'display') { var y = view.scrollTop; draw(); view.scrollTop = y; } },

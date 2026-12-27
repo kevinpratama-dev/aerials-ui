@@ -41,6 +41,7 @@ Phone.app = (function () {
   }
   function screen() {
     var old = Phone.all('#stack .scr'), s = el('div', 'scr ' + dir, $('stack'));
+    Phone.all('#stack > :not(.scr)').forEach(function (o) { o.parentNode.removeChild(o); });
     if (old.length) setTimeout(function () {
       old.forEach(function (o) { if (o.parentNode) o.parentNode.removeChild(o); });
     }, 300);
@@ -58,7 +59,7 @@ Phone.app = (function () {
     Phone.closeAlert();
     spin = setTimeout(function () { $('appview').classList.add('busy'); }, 200);
     // jika server menolak diam-diam, layar bisa dipakai lagi
-    restore = setTimeout(function () { current = c; idle(); }, 6000);
+    restore = setTimeout(function () { current = c; idle(); Phone.haptic('error'); Phone.toast('Server belum merespons, coba lagi'); }, 6000);
     if (Phone.live) cef.emit('phone:reply', c.seq, response, listitem, input ? input.value.slice(0, 127) : '');
   }
   function button(parent, label, cls, response, item) {
@@ -115,7 +116,7 @@ Phone.app = (function () {
       };
     }
     var group = el('div', 'group', scr);
-    if (!items.length) el('p', 'empty', group, 'Belum ada data.');
+    if (!items.length) Phone.state(group, 'empty', 'Belum ada data');
     items.forEach(function (r) {
       if (facts) {
         var cut = r.text.indexOf(':'), f = el('div', 'fact item', group);
@@ -195,6 +196,13 @@ Phone.app = (function () {
     $('stack').textContent = '';
     var s = el('div', 'skeleton', $('stack'));
     for (var i = 0; i < 4; i++) el('i', '', s);
+    // tidak ada dialog dari server: tampilkan error, bukan skeleton selamanya
+    setTimeout(function () {
+      if (!s.isConnected) return;
+      var stack = $('stack');
+      stack.textContent = '';
+      Phone.state(stack, 'error', 'Gagal memuat', 'Server belum merespons.', { label: 'Kembali ke Beranda', run: function () { Phone.emit('phone:home'); } });
+    }, 12000);
   }
   return {
     part: function (t) { body += t; },

@@ -41,7 +41,7 @@ Phone.home = (function () {
     if ([0, 3, 5, 7, 9, 15, 16, 1].indexOf(id) < 0 && !Phone.net.check()) return;
     Phone.app.reset();
     // Vehicle, Kamera, Gallery, WhatsApp, dan Kontak punya layar sendiri
-    if ([4, 7, 9, 15, 16].indexOf(id) < 0) {
+    if ([2, 4, 7, 9, 15, 16].indexOf(id) < 0) {
       Phone.app.theme(APPS[id][4]);
       $('appview').hidden = false;
     }
@@ -501,6 +501,7 @@ Phone.home = (function () {
   return {
     page: page,
     server: server,
+    icon: function (parent, id) { icon(Phone.el('div', 'icon', parent), APPS[id]); },
     step: function (d) { page(current + d); },
     dragging: function () { return !!drag; },
     back: function () {

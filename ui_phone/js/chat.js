@@ -74,15 +74,6 @@ Phone.chat = (function () {
     el('b', '', el('div', 'wa-title', h), title);
     return h;
   }
-  // tekan lama atau klik kanan = menu konteks
-  function hold(node, run) {
-    var timer, fired, click = node.onclick;
-    node.onclick = function () { if (fired) fired = false; else if (click) click(); };
-    function stop() { clearTimeout(timer); }
-    node.oncontextmenu = function (e) { e.preventDefault(); stop(); if (!fired) run(); fired = true; };
-    node.onpointerdown = function () { fired = false; timer = setTimeout(function () { fired = true; run(); }, 450); };
-    node.onpointerup = node.onpointerleave = node.onpointercancel = stop;
-  }
   function row(box, name, sub, run, cls) {
     var b = el('button', 'wa-row ' + (cls || ''), box);
     if (name !== null) Phone.avatar(b, name);
@@ -99,15 +90,13 @@ Phone.chat = (function () {
   function searchField(s, ph) { var i = el('input', 'wa-search', s); i.placeholder = ph || 'Search'; return i; }
   function dim() { var w = el('div', 'wa-dim', $('chat')); w.close = function () { if (w.parentNode) w.parentNode.removeChild(w); }; return w; }
   function menu(items) {
-    var w = dim(), sheet = el('div', 'wa-actions', w), g = el('div', 'wa-group', sheet);
-    w.onclick = w.close;
-    items.forEach(function (i) { el('button', i[2] || '', g, i[0]).onclick = function () { w.close(); i[1](); }; });
-    el('button', 'wa-cancel', sheet, 'Cancel');
+    Phone.actions('', items.map(function (i) { return { label: i[0], danger: /danger/.test(i[2] || ''), run: i[1] }; }));
   }
   function modal(title, full) {
     var w = dim(), m = el('div', 'wa-modal' + (full ? ' full' : ''), w), h = el('header', 'wa-nav', m);
     el('button', 'wa-text', h, 'Cancel').onclick = w.close;
     el('b', 'wa-title', h, title);
+    Phone.dragDismiss(m, h, w.close);
     return { wrap: w, body: m, head: h };
   }
   // kontak baru (c kosong) atau edit nama
@@ -182,16 +171,16 @@ Phone.chat = (function () {
     var flags = el('span', '', side, (c.muted ? '🔕' : '') + (c.pinned ? '📌' : ''));
     if (c.mention) el('em', 'wa-badge', flags, '@');
     if (c.unread || c.mark) el('em', 'wa-badge', flags, c.unread ? String(c.unread) : '');
-    hold(b, function () { chatMenu(c); });
+    Phone.hold(b, function () { chatMenu(c); });
   }
   function chatRows(box, archived) {
     box.textContent = '';
-    if (!contacts) return el('p', 'wa-empty', box, 'Loading…');
+    if (!contacts) return Phone.loading(box);
     var hidden = chats.concat(Phone.group.chats()).filter(function (c) { return c.archived; });
     if (!archived && hidden.length) row(box, null, 'Archived (' + hidden.length + ')', function () { go('archived'); });
     var list = chats.concat(Phone.group.chats()).filter(function (c) { return c.archived === archived && (filter === 'all' || archived || c.unread || c.mark); })
       .sort(function (a, b) { return b.pinned - a.pinned || b.id - a.id; });
-    if (!list.length) el('p', 'wa-empty', box, 'No chats');
+    if (!list.length) Phone.state(box, 'empty', 'No chats');
     list.forEach(function (c) { chatRow(box, c); });
   }
   function totalUnread() { return chats.concat(Phone.group.chats()).reduce(function (n, c) { return n + (c.muted || c.archived ? 0 : c.unread || (c.mark ? 1 : 0)); }, 0); }
@@ -332,7 +321,7 @@ Phone.chat = (function () {
       var meta = el('small', '', b, (d ? hhmm(d) : '') + ' ');
       if (m.mine) ticks(meta, m.status);
       if (sel) b.onclick = function () { if (sel[m.id]) delete sel[m.id]; else sel[m.id] = true; draw(); };
-      else hold(b, function () { msgMenu(m); });
+      else Phone.hold(b, function () { msgMenu(m); });
     });
     if (!term) queued.forEach(function (m) {
       var b = el('div', 'wa-bubble out', box);
@@ -544,7 +533,7 @@ Phone.chat = (function () {
   Phone.on('phone:netfail', function (online) { if (open && Number(online)) Phone.toast('Koneksi tidak stabil'); });
   function offline() { typing = {}; redraw(); }
   // dipakai js/group.js agar grup memakai komponen dan navigasi yang sama
-  var ui = { send: send, icon: icon, nav: nav, row: row, group: group, menu: menu, modal: modal, hold: hold, ticks: ticks,
+  var ui = { send: send, icon: icon, nav: nav, row: row, group: group, menu: menu, modal: modal, hold: Phone.hold, ticks: ticks,
     searchField: searchField, go: go, picker: picker, redraw: function () { draw(); }, forward: forward, copy: copy, parse: parse, dayName: dayName, hhmm: hhmm, camera: camera,
     page: function () { return open ? page : ''; } };
 

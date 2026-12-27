@@ -147,7 +147,13 @@ Phone.gallery = (function () {
   }
 
   // ---------- grid ----------
-  function status(text) { $('galEmpty').textContent = text; $('galEmpty').hidden = !text; }
+  function status(kind, title, text) {
+    var box = $('galEmpty');
+    box.textContent = '';
+    box.hidden = !kind;
+    if (kind === 'loading') Phone.loading(box, { label: 'Coba Lagi', run: function () { status('loading'); refresh(); } });
+    else if (kind) Phone.state(box, kind, title, text);
+  }
   function refresh() {
     incoming = [];
     send('gal:list', ++listReq);
@@ -175,13 +181,21 @@ Phone.gallery = (function () {
     grid.textContent = '';
     queue = queue.filter(function (j) { return j.kind === 1 || j.tweet || j.remote; });
     $('galCount').textContent = photos.length + ' / ' + max + ' foto';
-    status(photos.length ? '' : 'Belum ada foto. Ambil foto lewat Kamera.');
+    if (photos.length) status(); else status('empty', 'Belum ada foto', 'Ambil foto lewat Kamera.');
     var day = '';
     photos.forEach(function (p, i) {
       var d = p.date.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
       if (d !== day) Phone.el('h4', '', grid, day = d);
       var b = document.createElement('button');
       b.onclick = function () { show(i); };
+      Phone.hold(b, function (at) {
+        Phone.menu(at, [
+          { label: 'Lihat', run: function () { show(i); } },
+          { label: 'Info', run: function () { show(i); $('galInfo').hidden = false; } },
+          { label: 'Posting ke X', run: function () { share(p.id); } },
+          { label: 'Hapus', danger: true, run: function () { confirmDelete(p.id); } }
+        ]);
+      });
       grid.appendChild(b);
       function paint() { b.style.backgroundImage = 'url(' + thumbs[p.id] + ')'; }
       if (thumbs[p.id]) return paint();
@@ -226,7 +240,7 @@ Phone.gallery = (function () {
     var same = current >= 0 && $('galImg').dataset.id === String(p.id);
     current = i;
     $('galViewer').hidden = false;
-    $('galInfo').hidden = $('galConfirm').hidden = true;
+    $('galInfo').hidden = true;
     $('galPrev').disabled = i === 0;
     $('galNext').disabled = i === photos.length - 1;
     $('galDate').textContent = p.date.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -282,8 +296,8 @@ Phone.gallery = (function () {
     photos = [];
     $('galGrid').textContent = '';
     $('galCount').textContent = '';
-    status('Memuat...');
-    if (Phone.live) refresh(); else status('Gallery hanya aktif di dalam game.');
+    status('loading');
+    if (Phone.live) refresh(); else status('empty', 'Tidak tersedia', 'Gallery hanya aktif di dalam game.');
   }
 
   $('galHome').onclick = function () { Phone.emit('phone:home'); };
@@ -292,15 +306,15 @@ Phone.gallery = (function () {
   $('galNext').onclick = function () { step(1); };
   $('galIn').onclick = function () { zoom(scale + 0.5); };
   $('galOut').onclick = function () { zoom(scale - 0.5); };
-  $('galInfoBtn').onclick = function () { $('galConfirm').hidden = true; $('galInfo').hidden = !$('galInfo').hidden; };
-  $('galDel').onclick = function () { $('galInfo').hidden = true; $('galConfirm').hidden = false; };
-  $('galNo').onclick = function () { $('galConfirm').hidden = true; };
-  $('galYes').onclick = function () {
-    $('galConfirm').hidden = true;
-    if (!photos[current]) return;
-    $('galLoad').textContent = 'Menghapus...';
-    send('gal:del', photos[current].id);
-  };
+  $('galInfoBtn').onclick = function () { $('galInfo').hidden = !$('galInfo').hidden; };
+  function confirmDelete(id) {
+    Phone.actions('Foto ini akan dihapus permanen.', [{ label: 'Hapus Foto', danger: true, run: function () {
+      if (photos[current] && photos[current].id === id) $('galLoad').textContent = 'Menghapus...';
+      send('gal:del', id);
+    } }]);
+  }
+  function share(id) { Phone.x.compose(id); Phone.open(3); }
+  $('galDel').onclick = function () { $('galInfo').hidden = true; if (photos[current]) confirmDelete(photos[current].id); };
   var stage = $('galStage');
   stage.addEventListener('wheel', function (e) { zoom(scale + (e.deltaY < 0 ? 0.4 : -0.4)); });
   stage.addEventListener('pointerdown', function (e) {
@@ -381,10 +395,7 @@ Phone.gallery = (function () {
     recent[1] = [];
   }
   $('galShare').onclick = function () {
-    if (!photos[current]) return;
-    var id = photos[current].id;
-    Phone.x.compose(id);
-    Phone.open(3);
+    if (photos[current]) share(photos[current].id);
   };
 
   return { toggle: toggle, upload: upload, list: list, load: load, trim: trim };

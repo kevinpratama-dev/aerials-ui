@@ -3,7 +3,8 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>Seven Roleplay - Smartphone</title>
+  <title>Aerials Roleplay - Smartphone</title>
+  <link href="css/tokens.css" rel="stylesheet">
   <link href="css/base.css" rel="stylesheet">
   <link href="css/home.css" rel="stylesheet">
   <link href="css/panels.css" rel="stylesheet">
@@ -17,6 +18,8 @@
   <link href="css/status.css" rel="stylesheet">
   <link href="css/calls.css" rel="stylesheet">
   <link href="css/vehicle.css" rel="stylesheet">
+  <link href="css/bank.css" rel="stylesheet">
+  <link href="css/components.css" rel="stylesheet">
 </head>
 
 <body>
@@ -66,7 +69,7 @@
       </section>
 
       <section id="appview" hidden>
-        <nav class="navbar"><button id="back">&#8249; <span id="backLabel">Kembali</span></button><b></b><button
+        <nav class="navbar"><button id="back" class="iosBack"><span id="backLabel">Kembali</span></button><b></b><button
             id="toHome">Beranda</button></nav>
         <div id="stack"></div>
         <i id="spinner"></i>
@@ -76,21 +79,25 @@
       <div id="waStatus" hidden></div>
 
       <section id="camera" hidden>
-        <div class="camTop"><button id="camClose">&#8249; Beranda</button><small>KAMERA</small><button
+        <div class="camTop"><button id="camClose">&#10005; Tutup</button><small>KAMERA</small><button
             id="camTimer">Timer Off</button></div>
         <div id="camView">
           <canvas id="camCanvas" width="360" height="480"></canvas>
           <p id="camStatus" hidden></p>
           <div id="camCount"></div>
           <div id="camFlash"></div>
+          <div id="camPoses" hidden onpointerdown="event.stopPropagation()">
+            <nav id="camCustom" hidden></nav>
+            <nav id="camPoseList"></nav>
+          </div>
           <div class="camZoom" onpointerdown="event.stopPropagation()"><button data-zoom="1"
               class="on">1&times;</button><button data-zoom="2">2&times;</button><button data-zoom="3">3&times;</button>
           </div>
         </div>
         <div class="camModes"><button data-mode="wide">LEBAR</button><button data-mode="photo"
-            class="on">FOTO</button><button data-mode="square">PERSEGI</button></div>
+            class="on">FOTO</button><button data-mode="square">PERSEGI</button><button id="camPoseBtn">POSE</button></div>
         <div class="camBar"><button id="camThumb" title="Lihat foto"></button><button id="camShutter"
-            title="Ambil foto"><i></i></button><button id="camFlip" title="Ganti kamera">&#8635;</button></div>
+            title="Ambil foto"><i></i></button><button id="camFlip" title="Switch Camera">&#8635;</button></div>
         <div id="camReview" hidden>
           <img id="camShot" alt="Foto">
           <p id="camInfo"></p>
@@ -100,14 +107,14 @@
 
       <section id="gallery" hidden>
         <div id="galMain">
-          <header><button id="galHome">&#8249; Beranda</button>
+          <header><button id="galHome" class="iosBack">Beranda</button>
             <h2>Foto</h2><small id="galCount"></small>
           </header>
           <p id="galEmpty" hidden></p>
           <div id="galGrid"></div>
         </div>
         <div id="galViewer" hidden>
-          <header><button id="galBack">&#8249; Foto</button>
+          <header><button id="galBack" class="iosBack">Foto</button>
             <p><b id="galDate"></b><small id="galTime"></small></p><button id="galInfoBtn">Info</button>
           </header>
           <div id="galStage"><img id="galImg" alt="Foto" draggable="false">
@@ -118,7 +125,6 @@
           <footer><button id="galPrev">&#8249;</button><button id="galDel">Hapus</button><button id="galShare">Posting
               ke X</button><button id="galNext">&#8250;</button></footer>
           <dl id="galInfo" hidden></dl>
-          <div id="galConfirm" hidden><button id="galYes">Hapus Foto</button><button id="galNo">Batal</button></div>
         </div>
       </section>
 
@@ -129,7 +135,6 @@
         <div id="xMain" class="xView" hidden></div>
         <div id="xPages"></div>
         <div id="xDrawer" hidden></div>
-        <div id="xActions" hidden></div>
         <div id="xCompose" class="xView xSheet" hidden>
           <header class="xTop"><button id="xCancel" class="xText">Batal</button><button id="xSend"
               class="xPill blue">Posting</button></header>
@@ -162,7 +167,7 @@
 
       <section id="vehapp" hidden>
         <header>
-          <nav><button id="vehHome">&#8249; Beranda</button><button id="vehReload">Muat ulang</button></nav>
+          <nav><button id="vehHome" class="iosBack">Beranda</button><button id="vehReload">Muat ulang</button></nav>
           <h2>Vehicle</h2><small id="vehCount"></small>
           <input id="vehSearch" type="search" maxlength="32" placeholder="Cari model atau Vehicle ID" autocomplete="off">
         </header>
@@ -170,6 +175,8 @@
         <div id="vehShade" hidden></div>
         <div id="vehSheet" hidden></div>
       </section>
+
+      <section id="bankapp" hidden></section>
 
       <section id="settings" hidden>
         <div id="setView"></div>
@@ -182,8 +189,7 @@
           <p class="state" role="status"></p>
           <div class="ring"><div id="avatar"></div></div>
           <p class="talk" role="status"></p>
-          <p class="voice"></p>
-          <p class="signal"></p>
+          <p class="number"></p>
         </div>
         <div class="dock">
           <button data-call="4" class="soft" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="line" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Speaker</span></button>
@@ -192,13 +198,12 @@
           <button data-call="0" class="answer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.4.6 3.600.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.700 21 3 13.300 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.4 0 .8-.2 1.1l-2.300 2.100z"/></svg><span>Jawab</span></button>
           <button data-call="2" class="end"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.4.6 3.600.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.700 21 3 13.300 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.4 0 .8-.2 1.1l-2.300 2.100z"/></svg><span>Akhiri</span></button>
         </div>
-        <small class="hint"></small>
       </section>
 
       <section id="notifCenter" class="panel">
         <div class="date"></div>
         <div class="clock"></div>
-        <h3>Pusat Notifikasi</h3>
+        <div class="ncHead"><h3>Pusat Notifikasi</h3><button id="ncClear">Hapus Semua</button></div>
         <div class="notifs"></div>
       </section>
       <section id="controlCenter" class="panel">
@@ -227,6 +232,7 @@
     </div>
   </div>
   <script src="js/bridge.js"></script>
+  <script src="js/ui.js"></script>
   <script src="js/net.js"></script>
   <script src="js/statusbar.js"></script>
   <script src="js/nav.js"></script>
@@ -236,6 +242,7 @@
   <script src="js/app.js"></script>
   <script src="js/gallery.js"></script>
   <script src="js/vehicle.js"></script>
+  <script src="js/bank.js"></script>
   <script src="js/camera.js"></script>
   <script src="js/x.js"></script>
   <script src="js/chat.js"></script>

@@ -99,14 +99,12 @@ Phone.status = (function () {
     var w = el('div', 'st-dim', root), s = el('div', 'st-sheet', w);
     w.shut = function () { if (w.parentNode) w.parentNode.removeChild(w); if (onClose) onClose(); };
     w.onclick = function (e) { if (e.target === w) w.shut(); };
-    if (title) el('h4', '', s, title);
+    if (title) Phone.dragDismiss(s, el('h4', '', s, title), w.shut);
     w.body = s;
     return w;
   }
   function choose(entries, onClose) {
-    var w = sheet('', onClose);
-    entries.forEach(function (i) { el('button', 'st-item ' + (i[2] || ''), w.body, i[0]).onclick = function () { w.shut(); i[1](); }; });
-    el('button', 'st-item st-cancel', w.body, 'Cancel').onclick = w.shut;
+    Phone.actions('', entries.map(function (i) { return { label: i[0], danger: /danger/.test(i[2] || ''), run: i[1] }; }), onClose);
   }
 
   // ---------- tab Updates ----------

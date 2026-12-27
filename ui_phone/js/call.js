@@ -31,10 +31,7 @@
     q('h1').textContent = name;
     Phone.$('avatar').textContent = String(name).charAt(0).toUpperCase();
     q('.state').textContent = m === 1 ? 'Panggilan masuk' : m === 2 ? 'Berdering\u2026' : time;
-    q('.voice').textContent = m !== 3 ? String(number)
-      : !Number(voice) ? 'Voice server belum mengonfirmasi sambungan suara.'
-      : Number(muted) ? 'Mic kamu dimatikan' : 'Tahan tombol voice untuk bicara';
-    q('.signal').textContent = level === undefined ? '' : 'Sinyal seluler ' + Number(level) + '/4';
+    q('.number').textContent = m === 3 ? '' : String(number);
     if (m !== 3) q('.talk').textContent = '';
     Phone.all('#call [data-call]').forEach(function (b) {
       var a = Number(b.dataset.call);
@@ -43,7 +40,6 @@
       b.disabled = !(caps & (a === 3 ? 1 : 2));
       b.setAttribute('aria-pressed', Number(a === 3 ? muted : speaker) === 1 ? 'true' : 'false');
     });
-    q('.hint').textContent = 'Kamu tetap bisa berjalan. ESC menyembunyikan kursor, /callui menampilkannya lagi.';
     sync();
   };
 

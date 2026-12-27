@@ -58,7 +58,7 @@ Phone.waset = (function () {
   }
 
   function root(box) {
-    if (!me) return el('p', 'wa-empty', box, 'Loading…');
+    if (!me) return Phone.loading(box);
     profileHead(card(box), function () { go('profile'); });
     var g = card(box);
     ['account', 'privacy', 'chats', 'notif', 'storage', 'help'].forEach(function (p) { row(g, TITLE[p], '›', function () { go(p); }); });
@@ -78,7 +78,7 @@ Phone.waset = (function () {
     if (!Phone.net.check()) return;
     var m = ui.modal('Profile photo', true), box = el('div', 'wa-scroll', m.body), grid = el('div', 'wa-grid', box);
     ui.group(box, [['Remove photo', function () { if (save('photo', 0)) { m.wrap.close(); ui.redraw(); } }, 'danger']]);
-    var note = el('p', 'wa-empty', box, 'Loading…');
+    var note = Phone.loading(box);
     Phone.gallery.list(function (ids) {
       note.textContent = ids.length ? '' : 'Belum ada foto. Ambil foto lewat Kamera.';
       ids.forEach(function (id) {
@@ -199,7 +199,7 @@ Phone.waset = (function () {
     draw: function (page, s) {
       ui.nav(s, TITLE[page]);
       var box = el('div', 'wa-scroll', s);
-      if (me) PAGES[page](box); else el('p', 'wa-empty', box, 'Loading…');
+      if (me) PAGES[page](box); else Phone.loading(box);
     },
     reset: function () { me = null; peers = {}; peersIn = {}; apply(); }
   };

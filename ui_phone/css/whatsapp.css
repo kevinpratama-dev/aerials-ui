@@ -1,7 +1,7 @@
 /* WhatsApp iOS, mode gelap */
 #screen>#chat {
-    background: #0b0b0c;
-    color: #f7f8fa;
+    background: var(--wa-bg);
+    color: var(--label);
     overflow: hidden;
     font-family: -apple-system, "SF Pro Text", Inter, "Helvetica Neue", Arial, sans-serif
 }
@@ -24,7 +24,7 @@
     inset: 50px 0 0;
     display: flex;
     flex-direction: column;
-    background: #0b0b0c
+    background: var(--wa-bg)
 }
 
 .wa-page.push {
@@ -93,7 +93,7 @@
 .wa-title small {
     display: block;
     font-size: 12px;
-    color: #8d9598
+    color: var(--wa-label-2)
 }
 
 .wa-title .avatar {
@@ -104,7 +104,7 @@
 }
 
 #chat .wa-text {
-    color: #21c063;
+    color: var(--wa-tint);
     font-size: 17px
 }
 
@@ -131,13 +131,13 @@
     height: 34px;
     justify-content: center;
     border-radius: 50%;
-    background: #1f2123
+    background: var(--wa-field)
 }
 
 #chat .wa-ico.green,
 #chat .wa-send {
-    background: #21c063;
-    color: #0b0b0c
+    background: var(--wa-tint);
+    color: var(--wa-bg)
 }
 
 #chat h1 {
@@ -155,8 +155,8 @@
     box-sizing: border-box;
     border: 0;
     outline: 0;
-    background: #1f2123;
-    color: #fff;
+    background: var(--wa-field);
+    color: var(--label);
     font-size: 16px;
     font-family: inherit;
     padding: 8px 12px
@@ -184,14 +184,14 @@
 #chat .wa-chips button {
     padding: 6px 14px;
     border-radius: 18px;
-    background: #1f2123;
-    color: #8d9598;
+    background: var(--wa-field);
+    color: var(--wa-label-2);
     font-size: 14px
 }
 
 #chat .wa-chips .on {
-    background: #103529;
-    color: #d8fdd2
+    background: var(--wa-on-bg);
+    color: var(--wa-on-fg)
 }
 
 #chat .wa-row {
@@ -204,7 +204,7 @@
 }
 
 #chat .wa-row:active {
-    background: #1f2123
+    background: var(--wa-field)
 }
 
 .wa-row .avatar {
@@ -218,7 +218,7 @@
     flex: 1;
     min-width: 0;
     padding: 13px 0;
-    border-bottom: .5px solid #2a2d2f
+    border-bottom: .5px solid var(--sep)
 }
 
 .wa-main b {
@@ -237,7 +237,7 @@
 .wa-main small {
     display: block;
     margin-top: 3px;
-    color: #8d9598;
+    color: var(--wa-label-2);
     font-size: 14px
 }
 
@@ -249,24 +249,24 @@
     justify-content: center;
     gap: 6px;
     padding-right: 16px;
-    color: #8d9598;
+    color: var(--wa-label-2);
     font-size: 13px
 }
 
 .unread .wa-side small {
-    color: #21c063
+    color: var(--wa-tint)
 }
 
 .wa-row>.wa-ico {
     margin-right: 16px;
-    color: #21c063
+    color: var(--wa-tint)
 }
 
 .wa-badge {
     min-width: 20px;
     height: 20px;
     border-radius: 10px;
-    background: #21c063;
+    background: var(--wa-tint);
     color: #000;
     font-weight: 600;
     font-size: 12px;
@@ -278,7 +278,7 @@
 .wa-group {
     margin: 18px 16px 0;
     border-radius: 11px;
-    background: #1a1c1d;
+    background: var(--wa-surface);
     overflow: hidden
 }
 
@@ -291,16 +291,16 @@
 }
 
 .wa-group .accent {
-    color: #21c063 !important
+    color: var(--wa-tint) !important
 }
 
 #chat .danger {
-    color: #ff453a
+    color: var(--red)
 }
 
 .wa-empty {
     text-align: center;
-    color: #8d9598;
+    color: var(--wa-label-2);
     padding: 32px 24px
 }
 
@@ -308,17 +308,17 @@
     display: flex;
     justify-content: space-around;
     padding: 8px 0 22px;
-    background: #121314;
-    border-top: .5px solid #2a2d2f
+    background: var(--wa-bar);
+    border-top: .5px solid var(--sep)
 }
 
 #chat .wa-tabs button {
-    color: #8d9598;
+    color: var(--wa-label-2);
     font-size: 10px
 }
 
 #chat .wa-tabs .on {
-    color: #fff
+    color: var(--label)
 }
 
 .wa-tabs .wa-badge {
@@ -333,7 +333,7 @@
     flex-direction: column;
     gap: 3px;
     padding: 8px 12px;
-    background: #0b141a radial-gradient(#1a262d 1px, transparent 1.5px) 0 0/22px 22px
+    background: var(--wa-wall) radial-gradient(var(--wa-dot) 1px, transparent 1.5px) 0 0/22px 22px
 }
 
 .wa-wall>:first-child {
@@ -345,21 +345,21 @@
     max-width: 80%;
     padding: 6px 9px;
     border-radius: 16px;
-    background: #1f272a;
+    background: var(--wa-in);
     font-size: 16px;
     overflow-wrap: anywhere
 }
 
 .wa-bubble.out {
     align-self: flex-end;
-    background: #144d37
+    background: var(--wa-out)
 }
 
 .wa-bubble small {
     float: right;
     margin: 8px 0 0 8px;
     font-size: 11px;
-    color: #a5b3b0
+    color: var(--wa-label-2)
 }
 
 .wa-chip,
@@ -367,8 +367,8 @@
     align-self: center;
     padding: 5px 12px;
     border-radius: 8px;
-    background: #182229;
-    color: #8d9598;
+    background: var(--wa-in);
+    color: var(--wa-label-2);
     font-size: 12px
 }
 
@@ -377,7 +377,7 @@
     align-items: center;
     gap: 10px;
     padding: 8px 10px 24px;
-    background: #121314
+    background: var(--wa-bar)
 }
 
 .wa-composer input {
@@ -403,36 +403,13 @@
     background: #0008
 }
 
-.wa-actions {
-    padding: 8px 8px 24px;
-    animation: waUp .3s cubic-bezier(.32, .72, 0, 1)
-}
-
-.wa-actions .wa-group {
-    margin: 0 0 8px
-}
-
-#chat .wa-actions button {
-    display: block;
-    width: 100%;
-    padding: 15px;
-    font-size: 18px;
-    border-bottom: .5px solid #333
-}
-
-#chat .wa-actions .wa-cancel {
-    border-radius: 11px;
-    background: #2a2d2f;
-    font-weight: 600
-}
-
 .wa-modal {
     display: flex;
     flex-direction: column;
     max-height: calc(100% - 56px);
     padding-bottom: 40px;
     border-radius: 14px 14px 0 0;
-    background: #121314;
+    background: var(--wa-bar);
     animation: waUp .35s cubic-bezier(.32, .72, 0, 1)
 }
 
@@ -476,7 +453,7 @@
 }
 
 .wa-profile small {
-    color: #8d9598;
+    color: var(--wa-label-2);
     font-size: 16px
 }
 
@@ -490,8 +467,8 @@
     flex: 1;
     padding: 9px;
     border-radius: 11px;
-    background: #1a1c1d;
-    color: #21c063;
+    background: var(--wa-surface);
+    color: var(--wa-tint);
     font-size: 13px
 }
 
@@ -500,7 +477,7 @@
 }
 
 .wa-tick {
-    color: #a5b3b0
+    color: var(--wa-label-2)
 }
 
 .wa-tick.read {
@@ -513,25 +490,25 @@
 }
 
 .wa-bubble.picked {
-    outline: 2px solid #21c063
+    outline: 2px solid var(--wa-tint)
 }
 
 .wa-fwd,
 .wa-gone {
     display: block;
     font-style: italic;
-    color: #8d9598;
+    color: var(--wa-label-2);
     font-size: 13px
 }
 
 .wa-quote {
-    border-left: 3px solid #21c063;
+    border-left: 3px solid var(--wa-tint);
     background: #0004;
     border-radius: 6px;
     padding: 4px 8px;
     margin-bottom: 4px;
     font-size: 13px;
-    color: #b9c4c6
+    color: var(--wa-label-2)
 }
 
 .wa-quote b,
@@ -544,7 +521,7 @@
     align-items: center;
     gap: 8px;
     padding: 6px 10px 0;
-    background: #121314
+    background: var(--wa-bar)
 }
 
 .wa-replybar .wa-quote {
@@ -557,7 +534,7 @@
     grid-template-columns: repeat(6, 1fr);
     max-height: 160px;
     overflow-y: auto;
-    background: #121314
+    background: var(--wa-bar)
 }
 
 #chat .wa-emoji button {
@@ -581,8 +558,8 @@
     text-align: center;
     padding: 6px;
     font-size: 13px;
-    color: #8d9598;
-    background: #121314
+    color: var(--wa-label-2);
+    background: var(--wa-bar)
 }
 
 .wa-modal .wa-search {
@@ -608,7 +585,7 @@
 }
 
 .wa-bubble.mentioned {
-    box-shadow: inset 3px 0 #21c063
+    box-shadow: inset 3px 0 var(--wa-tint)
 }
 
 .wa-chip.wa-sys {
@@ -624,7 +601,7 @@
     max-height: 170px;
     overflow-y: auto;
     flex: none;
-    background: #121314
+    background: var(--wa-bar)
 }
 
 .wa-suggest .avatar {
@@ -638,8 +615,8 @@
     margin-right: 16px;
     padding: 2px 7px;
     border-radius: 6px;
-    background: #103529;
-    color: #d8fdd2;
+    background: var(--wa-on-bg);
+    color: var(--wa-on-fg);
     font-size: 11px
 }
 
@@ -648,7 +625,7 @@
     width: 22px;
     height: 22px;
     margin-right: 16px;
-    border: 1.5px solid #8d9598;
+    border: 1.5px solid var(--wa-label-2);
     border-radius: 50%;
     text-align: center;
     line-height: 22px;
@@ -656,14 +633,14 @@
 }
 
 .wa-check.on {
-    background: #21c063;
-    border-color: #21c063;
-    color: #0b0b0c
+    background: var(--wa-tint);
+    border-color: var(--wa-tint);
+    color: var(--wa-bg)
 }
 
 .wa-com {
     margin: 14px 0 0;
-    border-top: 8px solid #161718
+    border-top: 8px solid var(--wa-surface)
 }
 
 .wa-com .wa-comhead .avatar {
@@ -677,7 +654,7 @@
 
 .wa-note {
     margin: 8px 16px 0;
-    color: #8d9598;
+    color: var(--wa-label-2);
     font-size: 13px
 }
 
@@ -690,7 +667,7 @@
 
 #chat .wa-grid button {
     aspect-ratio: 1;
-    background: #1f2123 center/cover
+    background: var(--wa-field) center/cover
 }
 
 /* settings */
@@ -710,11 +687,11 @@
     flex: none;
     margin-right: 16px;
     font-style: normal;
-    color: #8d9598
+    color: var(--wa-label-2)
 }
 
 .wa-set.accent b {
-    color: #21c063
+    color: var(--wa-tint)
 }
 
 .wa-set .sw {

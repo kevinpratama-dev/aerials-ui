@@ -17,9 +17,9 @@ Phone.calls = (function () {
     if (!list) return;
     var t = query.trim().toLowerCase();
     list.textContent = '';
-    if (!loaded) return el('p', 'wa-empty', list, 'Memuat riwayat\u2026');
+    if (!loaded) return Phone.loading(list);
     var shown = items.filter(function (c) { return (nameOf(c.number) + ' ' + c.number).toLowerCase().indexOf(t) >= 0; });
-    if (!shown.length) return el('p', 'wa-empty', list, t ? 'Tidak ada hasil' : 'Belum ada panggilan. Tekan + untuk menelepon.');
+    if (!shown.length) return Phone.state(list, 'empty', t ? 'Tidak ada hasil' : 'Belum ada panggilan');
     shown.forEach(function (c) {
       var missed = c.direction === 2;
       var row = ui().row(list, nameOf(c.number), ARROW[c.direction] + ' ' + KIND[c.direction] + length(c.duration),

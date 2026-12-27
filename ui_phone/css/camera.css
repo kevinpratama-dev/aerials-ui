@@ -210,6 +210,70 @@
     color: #ffd60a
 }
 
+#camPoses {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 18px 0 10px;
+    background: linear-gradient(transparent, #000c);
+    animation: camup .25s ease-out;
+    cursor: default
+}
+
+#camPoses[hidden],
+.camZoom[hidden] {
+    display: none
+}
+
+#camPoses nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 4px 12px
+}
+
+#camPoses button {
+    flex: none;
+    padding: 9px 14px;
+    border-radius: 12px;
+    border: 1px solid #fff3;
+    background: #0009;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background .2s, color .2s, transform .2s
+}
+
+#camPoses button.on {
+    background: #fff;
+    color: #000;
+    transform: translateY(-3px)
+}
+
+#camPoseBtn.on {
+    color: #ffd60a
+}
+
+#camView.swap #camCanvas {
+    animation: camswap .45s ease-out
+}
+
+@keyframes camswap {
+    from {
+        filter: blur(14px) brightness(.4);
+        transform: scale(1.08)
+    }
+}
+
+@keyframes camup {
+    from {
+        transform: translateY(20px);
+        opacity: 0
+    }
+}
+
 @keyframes camin {
     from {
         transform: scale(.8);

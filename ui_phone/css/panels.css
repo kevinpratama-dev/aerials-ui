@@ -61,8 +61,8 @@
 }
 
 #controlCenter button.on {
-    background: #0a84ff
-}
+    background: var(--tint);
+    color: #fff}
 
 #brightness {
     display: block;

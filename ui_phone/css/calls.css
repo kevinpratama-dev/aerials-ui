@@ -8,12 +8,12 @@
 }
 
 #chat .call-bar button {
-    color: #21c063;
+    color: var(--wa-tint);
     font-size: 14px
 }
 
 #chat .call-row.missed .wa-main b {
-    color: #ff453a
+    color: var(--red)
 }
 
 .call-row>.wa-side {
@@ -22,7 +22,7 @@
 
 /* layar panggilan */
 #screen>#call {
-    background: radial-gradient(120% 70% at 50% 25%, #12332b, #0b141a 70%);
+    background: radial-gradient(120% 70% at 50% 25%, #12332b, var(--wa-wall) 70%);
     color: #e9edef;
     text-align: center;
     justify-content: space-between;
@@ -59,9 +59,7 @@
 }
 
 #call .kind,
-#call .signal,
-#call .voice,
-#call .hint {
+#call .number {
     color: #8696a0;
     font-size: 13px
 }
@@ -91,7 +89,7 @@
 }
 
 #call .talk {
-    color: #21c063;
+    color: var(--wa-tint);
     font-size: 14px;
     font-weight: 600
 }
@@ -147,19 +145,14 @@
 }
 
 #call .dock .answer svg {
-    background: #21c063
-}
+    background: var(--wa-tint);
+    color: #fff}
 
 #call .dock button[aria-pressed="true"] svg {
     background: #e9edef;
-    color: #0b141a
+    color: var(--wa-wall)
 }
 
 #call .dock button:disabled {
     opacity: .35
-}
-
-#call .hint {
-    display: block;
-    padding: 4px 24px
 }

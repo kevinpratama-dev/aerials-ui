@@ -37,7 +37,7 @@ Phone.alert = function (title, text, buttons, render) {
     Phone.el('button', b.kind || '', row, b.label).onclick = function () { Phone.closeAlert(); if (b.run) b.run(); };
   });
 };
-Phone.closeAlert = function () { var a = Phone.$('alert'); if (a) a.parentNode.removeChild(a); };
+Phone.closeAlert = function () { if (Phone.closeActions) Phone.closeActions(); var a = Phone.$('alert'); if (a) a.parentNode.removeChild(a); };
 Phone.toast = function (text) {
   var t = Phone.$('toast');
   t.textContent = text;

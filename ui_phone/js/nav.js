@@ -12,19 +12,19 @@ Phone.nav = (function () {
   function home() {
     if (closePanels()) return;
     if (Phone.settings.isOpen()) return Phone.settings.close();
-    if (!$('appview').hidden || !$('camera').hidden || !$('gallery').hidden || !$('xapp').hidden || !$('chat').hidden || !$('vehapp').hidden) return Phone.emit('phone:home');
+    if (!$('appview').hidden || !$('camera').hidden || !$('gallery').hidden || !$('xapp').hidden || !$('chat').hidden || !$('vehapp').hidden || !$('bankapp').hidden) return Phone.emit('phone:home');
     if (!locked() && Phone.home.back()) return;
     if (locked()) unlock(); else Phone.home.page(0);
   }
   // usap: dari atas = panel (kiri notifikasi, kanan kontrol), ke atas = home, samping = halaman
   function swipe(dx, dy, x, y) {
-    if (Math.abs(dx) > Math.abs(dy)) { if (!locked()) Phone.home.step(dx < 0 ? 1 : -1); }
+    if (Math.abs(dx) > Math.abs(dy)) { if (!start.notif && !locked()) Phone.home.step(dx < 0 ? 1 : -1); }
     else if (dy > 0 && y < 0.15) { closePanels(); $(x < 0.6 ? 'notifCenter' : 'controlCenter').classList.add('open'); }
     else if (dy < 0) home();
   }
   $('screen').addEventListener('pointerdown', function (e) {
     swiped = false;
-    start = e.target.tagName === 'INPUT' || e.target.closest('#appview, #camView, #gallery, #xapp, #chat, #waStatus, #settings, #vehapp, .alertWrap') ? null : { x: e.clientX, y: e.clientY };
+    start = e.target.tagName === 'INPUT' || e.target.closest('#appview, #camView, #gallery, #xapp, #chat, #waStatus, #settings, #vehapp, #bankapp, .alertWrap, .actWrap') ? null : { x: e.clientX, y: e.clientY, notif: !!e.target.closest('.notif') };
   });
   // Lock Screen mengikuti jari saat digeser ke atas
   window.addEventListener('pointermove', function (e) {

@@ -1,0 +1,54 @@
+/* M-Banking: kartu saldo zamrud + bukti transaksi bergerigi */
+#screen { --bk: #0f7a57; --bk-deep: #06382b; --bk-in: #24b47e; }
+#screen>#bankapp { display: flex; flex-direction: column; padding: 46px 0 18px; background: var(--bg); }
+#screen>#bankapp[hidden] { display: none; }
+#bankapp button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+#bankapp button[hidden] { display: none; }
+#bankapp button:focus-visible, #bankapp input:focus-visible { outline: 2px solid var(--bk-in); outline-offset: 2px; }
+#bankapp button:disabled { opacity: .5; }
+.bkTop { display: flex; justify-content: space-between; align-items: center; padding: 4px 16px 8px; font-size: 15px; }
+#bankapp .bkTop button { color: var(--bk-in); }
+.bkBody { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 16px 16px; touch-action: pan-y; }
+.bkBody h2 { font-size: 28px; margin: 4px 0 12px; }
+.bkBody h3 { font-size: 17px; margin: 22px 0 8px; }
+.bkHint { color: var(--label-2); margin: -6px 0 12px; font-size: 14px; }
+.bkCard { padding: 20px; border-radius: 24px; color: #fff; font-variant-numeric: tabular-nums;
+  background: repeating-radial-gradient(circle at 110% -10%, transparent 0 17px, rgba(255,255,255,.07) 17px 18px), linear-gradient(140deg, var(--bk), var(--bk-deep)); }
+.bkCard small { opacity: .75; font-size: 13px; }
+.bkCard strong { display: block; font-size: 36px; letter-spacing: -.02em; margin: 2px 0 26px; overflow-wrap: anywhere; }
+.bkCard div { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+.bkActions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#bankapp .bkMain, #bankapp .bkSoft { display: block; width: 100%; margin-top: 12px; padding: 13px; border-radius: 14px; font-weight: 600; font-size: 15px; }
+#bankapp .bkMain { background: var(--bk); color: #fff; }
+#bankapp .bkSoft { background: var(--surface); }
+.bkList, .bkSheet { border-radius: 18px; overflow: hidden; background: var(--surface); }
+#bankapp .bkItem { display: flex; align-items: center; gap: 11px; width: 100%; padding: 11px 13px; text-align: left; border-bottom: 1px solid var(--sep); }
+.bkItem i { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-style: normal; background: var(--surface-2); }
+.bkItem i.in { color: var(--bk-in); }
+.bkItem div { flex: 1; min-width: 0; }
+.bkItem b, .bkItem small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+.bkItem small { color: var(--label-2); font-size: 12px; }
+.bkItem strong { font-size: 14px; font-variant-numeric: tabular-nums; }
+.bkItem strong.in { color: var(--bk-in); }
+.bkField { display: block; margin-bottom: 10px; padding: 9px 14px; border-radius: 14px; background: var(--surface); }
+.bkField span { display: block; color: var(--label-2); font-size: 12px; }
+.bkField input { width: 100%; border: 0; background: none; color: var(--label); font: inherit; font-size: 18px; user-select: text; }
+.bkSearch { width: 100%; border: 0; border-radius: 11px; padding: 9px 12px; background: var(--surface); color: var(--label); font: inherit; font-size: 14px; user-select: text; }
+.bkSeg { display: flex; margin: 10px 0; padding: 2px; border-radius: 10px; background: var(--surface-2); }
+#bankapp .bkSeg button { flex: 1; padding: 6px 0; border-radius: 8px; font-size: 13px; }
+#bankapp .bkSeg button.on { background: var(--fill); font-weight: 600; }
+.bkSheet { padding: 6px 14px; }
+.bkSheet>strong { display: block; text-align: center; font-size: 34px; padding: 14px 0; }
+.bkRow { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-top: 1px solid var(--sep); font-size: 13px; }
+.bkRow span { color: var(--label-2); }
+.bkRow b { text-align: right; overflow-wrap: anywhere; }
+.bkReceipt { text-align: center; padding: 20px 16px 22px; border-radius: 18px 18px 0 0; background: var(--surface);
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%; }
+.bkReceipt>i { display: grid; place-items: center; width: 46px; height: 46px; margin: 0 auto 8px; border-radius: 50%; background: var(--bk); color: #fff; font-style: normal; font-size: 24px; }
+.bkReceipt>b, .bkReceipt>strong, .bkReceipt>small { display: block; }
+.bkReceipt>strong { font-size: 32px; margin: 4px 0; }
+.bkReceipt>small { color: var(--label-2); margin-bottom: 14px; }
+.bkReceipt .bkRow { text-align: left; border-top-style: dashed; }
+.bkTabs { display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 8px; border-top: 1px solid var(--sep); }
+#bankapp .bkTabs button { padding: 7px 0; font-size: 12px; color: var(--label-2); border-radius: 10px; }
+#bankapp .bkTabs button.on { color: var(--bk-in); font-weight: 700; background: var(--surface); }

@@ -36,10 +36,10 @@ Phone.vehicle = (function () {
   function sub(v) { return (v.vid ? 'VID ' + v.vid : 'Belum spawn') + ' · DB ' + v.id + ' · ' + v.plate; }
 
   // ---------- daftar ----------
-  function message(text) {
+  function message(kind, title, text, action) {
     var box = $('vehList');
     box.textContent = '';
-    el('p', 'vehEmpty', box, text);
+    Phone.state(box, kind, title, text, action);
   }
   function render() {
     if (loading) return;
@@ -50,8 +50,8 @@ Phone.vehicle = (function () {
         || String(v.id) === q || (v.vid > 0 && String(v.vid) === q);
     });
     $('vehCount').textContent = list.length + ' kendaraan';
-    if (!list.length) return message('Kamu belum memiliki kendaraan.');
-    if (!rows.length) return message('Tidak ada kendaraan yang cocok.');
+    if (!list.length) return message('empty', 'Belum ada kendaraan', 'Kendaraan milikmu akan muncul di sini.');
+    if (!rows.length) return message('empty', 'Tidak ada hasil', 'Coba nama, plat, atau Vehicle ID lain.');
     var box = $('vehList');
     box.textContent = '';
     rows.forEach(function (v) {
@@ -67,11 +67,12 @@ Phone.vehicle = (function () {
   function refresh() {
     loading = true;
     incoming = [];
-    message('Memuat...');
+    $('vehList').textContent = '';
+    Phone.loading($('vehList'));
     clearTimeout(timer);
-    timer = setTimeout(function () { loading = false; message('Gagal memuat. Ketuk "Muat ulang".'); }, 8000);
+    timer = setTimeout(function () { loading = false; message('error', 'Gagal memuat', 'Server belum merespons.', { label: 'Muat Ulang', run: refresh }); }, 8000);
     if (Phone.live) send('veh:list', 0);
-    else { loading = false; message('Vehicle hanya aktif di dalam game.'); }
+    else { loading = false; message('empty', 'Tidak tersedia', 'Vehicle hanya aktif di dalam game.'); }
   }
 
   // ---------- bottom sheet ----------
@@ -128,6 +129,7 @@ Phone.vehicle = (function () {
     sheet.textContent = '';
     var head = el('div', 'vehGrab', sheet);
     el('i', '', head);
+    Phone.dragDismiss(sheet, head, close);
     button(head, '×', 'vehClose', close);
     photo(sheet, v);
     el('h3', '', sheet, v.name);

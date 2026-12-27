@@ -96,20 +96,11 @@ Phone.x = (function () {
   }
   function closeOverlays() {
     viewing = [];
-    ['xAuth', 'xDrawer', 'xActions', 'xCompose', 'xPicker', 'xLight'].forEach(function (id) { $(id).hidden = true; });
+    Phone.closeActions();
+    ['xAuth', 'xDrawer', 'xCompose', 'xPicker', 'xLight'].forEach(function (id) { $(id).hidden = true; });
     $('xPages').textContent = '';
   }
-  function actions(title, buttons) {
-    var wrap = $('xActions');
-    wrap.textContent = '';
-    wrap.hidden = false;
-    var box = el('div', '', wrap);
-    if (title) el('p', '', box, title);
-    buttons.concat([{ label: 'Batal' }]).forEach(function (b) {
-      btn(b.danger ? 'danger' : '', box, b.label, function () { wrap.hidden = true; if (b.run) b.run(); });
-    });
-    wrap.onclick = function (e) { if (e.target === wrap) wrap.hidden = true; };
-  }
+  function actions(title, buttons) { Phone.actions(title, buttons); }
 
   // ---------- belum login ----------
   function welcome() {
@@ -386,7 +377,7 @@ Phone.x = (function () {
     o = o || {};
     var list = el('div', '', host), more = null, last = 0;
     function load() {
-      var loading = el('div', 'xEmpty', list, 'Memuat...');
+      var loading = Phone.loading(list);
       var id = ask({
         item: function (t) { this.items.push(t); },
         end: function (lastId, hasMore) {
@@ -487,7 +478,7 @@ Phone.x = (function () {
   }
   function profile(id) {
     var p = page('');
-    var wait = el('div', 'xEmpty', p.body, 'Memuat...');
+    var wait = Phone.loading(p.body);
     var req = ask({
       prof: function (u) { wait.parentNode.removeChild(wait); drawProfile(p, u); },
       fail: function (message) { wait.textContent = message; }
@@ -534,7 +525,7 @@ Phone.x = (function () {
       feed(host, 2 + i, u.id, '', ['Belum ada apa-apa di sini', ''], i === 0 ? { profile: u.id } : {});
     }
     var row2 = tabs(p.body, labels, 0, pick);
-    row2.style.borderBottom = '1px solid #2f3336';
+    row2.style.borderBottom = '1px solid var(--x-line)';
     p.body.appendChild(host);
     pick(0, row2);
   }
@@ -612,7 +603,7 @@ Phone.x = (function () {
     send('x:users', id, q);
   }
   function notifications(host) {
-    var loading = el('div', 'xEmpty', host, 'Memuat...');
+    var loading = Phone.loading(host);
     var WHAT = [['like', ' menyukai postinganmu'], ['repost', ' memposting ulang postinganmu'],
       ['reply', ' membalas postinganmu'], ['user', ' mengikuti kamu']];
     var id = ask({
