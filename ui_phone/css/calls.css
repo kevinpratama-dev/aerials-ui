@@ -22,13 +22,17 @@
 
 /* layar panggilan */
 #screen>#call {
-    background: #0b141a;
+    background: radial-gradient(120% 70% at 50% 25%, #12332b, #0b141a 70%);
     color: #e9edef;
-    text-align: center
+    text-align: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 36px !important
 }
 
+#screen>#call[hidden],
 #call [hidden] {
-    display: none
+    display: none !important
 }
 
 #call .who {
@@ -36,6 +40,7 @@
     flex-direction: column;
     align-items: center;
     gap: 6px;
+    margin-top: 52px;
     padding: 0 20px
 }
 
@@ -49,6 +54,10 @@
     min-height: 18px
 }
 
+#call .state {
+    font-variant-numeric: tabular-nums
+}
+
 #call .kind,
 #call .signal,
 #call .voice,
@@ -57,48 +66,100 @@
     font-size: 13px
 }
 
+#call .ring {
+    margin: 26px 0 16px;
+    border-radius: 50%
+}
+
 #call #avatar {
-    margin: 22px 0 10px;
-    width: 132px;
-    height: 132px;
-    border-radius: 50%;
+    margin: 0;
+    width: 128px;
+    height: 128px;
     background: #233138;
+    font-size: 54px
+}
+
+#call[data-mode="1"] .ring,
+#call[data-mode="2"] .ring,
+#call.talking[data-mode="3"] .ring {
+    animation: call-pulse 1.4s ease-out infinite
+}
+
+@keyframes call-pulse {
+    from { box-shadow: 0 0 0 0 #21c06388 }
+    to { box-shadow: 0 0 0 24px #21c06300 }
+}
+
+#call .talk {
+    color: #21c063;
+    font-size: 14px;
+    font-weight: 600
+}
+
+#call .dock {
+    align-self: stretch;
     display: flex;
+    justify-content: center;
+    gap: 26px;
+    padding: 0 16px
+}
+
+/* ukuran tetap: posisi ini yang dikirim ke server sebagai area klik */
+#call .dock button {
+    width: 76px;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    font-size: 56px
-}
-
-#call .tools {
-    display: flex;
-    justify-content: center;
-    gap: 14px;
-    margin: 14px 0
-}
-
-#call .tools button {
-    width: 78px;
-    height: 48px;
+    gap: 8px;
+    padding: 0;
     border: 0;
-    border-radius: 24px;
-    background: #233138;
+    background: none;
     color: #e9edef;
     font: inherit;
     font-size: 13px;
     cursor: pointer
 }
 
-#call .tools button[aria-pressed="true"] {
+#call .dock svg {
+    box-sizing: border-box;
+    width: 64px;
+    height: 64px;
+    padding: 18px;
+    border-radius: 50%;
+    background: #233138;
+    fill: currentColor
+}
+
+#call .dock svg .line {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round
+}
+
+#call .dock .end svg {
+    background: #ff3b30
+}
+
+#call .dock .end svg path {
+    transform: rotate(135deg);
+    transform-origin: center
+}
+
+#call .dock .answer svg {
+    background: #21c063
+}
+
+#call .dock button[aria-pressed="true"] svg {
     background: #e9edef;
     color: #0b141a
 }
 
-#call .tools button:disabled {
-    opacity: .35;
-    cursor: default
+#call .dock button:disabled {
+    opacity: .35
 }
 
 #call .hint {
     display: block;
-    padding: 8px 24px
+    padding: 4px 24px
 }
