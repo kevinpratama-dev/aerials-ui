@@ -1,0 +1,6 @@
+#screen>#googleapp { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 46px 0 24px; background: #fff; color: #111; overflow: hidden; }
+#screen>#googleapp[hidden] { display: none; }
+#ggBar { display: flex; gap: 6px; padding: 6px 10px; }
+#ggBar input { flex: 1; min-width: 0; border: 0; border-radius: 10px; padding: 8px 10px; background: #eceef1; color: #111; font: inherit; font-size: 13px; }
+#ggBar button { border: 0; background: none; color: #0a84ff; font: inherit; font-weight: 600; cursor: pointer; }
+#ggFrame { flex: 1; width: 100%; border: 0; background: #fff; }

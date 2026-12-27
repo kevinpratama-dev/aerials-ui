@@ -22,7 +22,8 @@
   <link href="css/airdrop.css" rel="stylesheet">
   <link href="css/uber.css" rel="stylesheet">
   <link href="css/market.css" rel="stylesheet">
-  <link href="css/music.css" rel="stylesheet">
+  <link href="css/music.css" rel="stylesheet">
+  <link href="css/google.css" rel="stylesheet">
   <link href="css/components.css" rel="stylesheet">
 </head>
 
@@ -184,7 +185,15 @@
       <section id="dropapp" hidden></section>
       <section id="uberapp" hidden></section>
       <section id="marketapp" hidden></section>
-      <section id="musicapp" hidden></section>
+      <section id="musicapp" hidden></section>
+      <section id="googleapp" hidden>
+        <form id="ggBar">
+          <input id="ggUrl" type="text" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Cari di Google atau ketik alamat">
+          <button type="submit">Buka</button>
+          <button type="button" id="ggFull" title="Layar penuh">&#x26F6;</button>
+        </form>
+        <iframe id="ggFrame" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+      </section>
 
       <section id="settings" hidden>
         <div id="setView"></div>
@@ -256,7 +265,8 @@
   <script src="js/map.js"></script>
   <script src="js/uber.js"></script>
   <script src="js/market.js"></script>
-  <script src="js/music.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/google.js"></script>
   <script src="js/camera.js"></script>
   <script src="js/x.js"></script>
   <script src="js/chat.js"></script>
