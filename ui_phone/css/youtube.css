@@ -1,0 +1,14 @@
+#screen>#ytapp { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 8px; padding: 46px 0 24px; background: #0f0f0f; color: #fff; overflow: hidden; }
+#screen>#ytapp[hidden] { display: none; }
+#ytBar { display: flex; gap: 6px; padding: 6px 10px 0; }
+#ytBar input { flex: 1; min-width: 0; border: 0; border-radius: 16px; padding: 8px 12px; background: #272727; color: #fff; font: inherit; font-size: 13px; }
+#ytapp button { border: 0; background: none; color: #3ea6ff; font: inherit; font-weight: 600; cursor: pointer; }
+#ytFrame { width: 100%; aspect-ratio: 16 / 9; flex: none; border: 0; background: #000; }
+#ytFrame[hidden] { display: none; }
+#ytList { flex: 1; min-height: 0; overflow-y: auto; touch-action: pan-y; }
+#ytList p { padding: 0 16px; font-size: 12px; color: #aaa; }
+#ytapp .ytItem { display: flex; gap: 8px; width: 100%; padding: 5px 10px; text-align: left; color: #fff; }
+.ytItem img { width: 120px; height: 68px; flex: none; object-fit: cover; border-radius: 8px; }
+.ytItem span { min-width: 0; }
+.ytItem b { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 12px; }
+.ytItem small { display: block; margin-top: 2px; font-size: 11px; color: #aaa; }

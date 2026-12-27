@@ -25,7 +25,6 @@ function update(data) {
     el.querySelector('.fill').style.height = v + '%';
     el.querySelector('.bar').style.width = v + '%';
     el.querySelector('b').textContent = v;
-    el.hidden = (i === 1 || i === 4) && v === 0; // armor & stres disembunyikan saat kosong
     el.classList.toggle('low', i === 4 ? v > 85 : i !== 1 && v <= 20);
   });
 }

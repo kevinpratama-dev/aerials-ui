@@ -21,7 +21,7 @@ Phone.home = (function () {
     ['Race', '#8e8cff', '#3634a3', '<path d="M16 50V11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 12h28l-6 10 6 10H18z"/>', '#5e5ce6'],
     ['Kamera', '#e5e5ea', '#8e8e93', '<path fill="#1c1c1e" d="M9 18h11l4-6h12l4 6h11v29H9z"/><circle cx="30" cy="32" r="10" fill="#d1d1d6"/><circle cx="30" cy="32" r="6" fill="#1c1c1e"/>', '#ffd60a'],
     ['Gallery', '#7cc8ff', '#e8f6ff', '<circle cx="43" cy="17" r="7" fill="#ffcc00"/><path fill="#34c759" d="M0 50l20-23 14 16 9-8 17 17v8H0z"/>', '#0a84ff'],
-    ['Google', '#fff', '#eef1f6', '<text x="30" y="43" text-anchor="middle" font-family="Arial" font-size="36" font-weight="700" fill="#4285f4">G</text>', '#4285f4']
+    ['YouTube', '#48484a', '#1c1c1e', '<rect x="10" y="15" width="40" height="30" rx="4" fill="none" stroke="#fff" stroke-width="4"/><path fill="#fff" d="M25 22l13 8-13 8z"/>', '#ff453a']
   ];
   function icon(el, app) {
     el.style.setProperty('--a', app[1]);

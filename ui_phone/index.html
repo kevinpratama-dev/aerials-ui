@@ -22,8 +22,8 @@
   <link href="css/airdrop.css" rel="stylesheet">
   <link href="css/uber.css" rel="stylesheet">
   <link href="css/market.css" rel="stylesheet">
-  <link href="css/music.css" rel="stylesheet">
-  <link href="css/google.css" rel="stylesheet">
+  <link href="css/music.css" rel="stylesheet">
+  <link href="css/youtube.css" rel="stylesheet">
   <link href="css/components.css" rel="stylesheet">
 </head>
 
@@ -185,14 +185,15 @@
       <section id="dropapp" hidden></section>
       <section id="uberapp" hidden></section>
       <section id="marketapp" hidden></section>
-      <section id="musicapp" hidden></section>
-      <section id="googleapp" hidden>
-        <form id="ggBar">
-          <input id="ggUrl" type="text" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Cari di Google atau ketik alamat">
-          <button type="submit">Buka</button>
-          <button type="button" id="ggFull" title="Layar penuh">&#x26F6;</button>
-        </form>
-        <iframe id="ggFrame" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+      <section id="musicapp" hidden></section>
+      <section id="ytapp" hidden>
+        <form id="ytBar">
+          <input id="ytInput" type="text" maxlength="200" autocomplete="off" spellcheck="false" placeholder="Cari video atau tempel link">
+          <button type="submit">Cari</button>
+        </form>
+        <iframe id="ytFrame" hidden allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>
+        <div id="ytList"></div>
+        <button type="button" id="ytFull">Buka youtube.com (layar penuh)</button>
       </section>
 
       <section id="settings" hidden>
@@ -265,8 +266,8 @@
   <script src="js/map.js"></script>
   <script src="js/uber.js"></script>
   <script src="js/market.js"></script>
-  <script src="js/music.js"></script>
-  <script src="js/google.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/youtube.js"></script>
   <script src="js/camera.js"></script>
   <script src="js/x.js"></script>
   <script src="js/chat.js"></script>
