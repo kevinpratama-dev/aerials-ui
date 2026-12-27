@@ -20,7 +20,8 @@ Phone.home = (function () {
     ['Arena', '#ff6482', '#a4133c', '<circle cx="30" cy="30" r="15" fill="none" stroke="#fff" stroke-width="4"/><path d="M30 9v13M30 38v13M9 30h13M38 30h13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>', '#ff375f'],
     ['Race', '#8e8cff', '#3634a3', '<path d="M16 50V11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 12h28l-6 10 6 10H18z"/>', '#5e5ce6'],
     ['Kamera', '#e5e5ea', '#8e8e93', '<path fill="#1c1c1e" d="M9 18h11l4-6h12l4 6h11v29H9z"/><circle cx="30" cy="32" r="10" fill="#d1d1d6"/><circle cx="30" cy="32" r="6" fill="#1c1c1e"/>', '#ffd60a'],
-    ['Gallery', '#7cc8ff', '#e8f6ff', '<circle cx="43" cy="17" r="7" fill="#ffcc00"/><path fill="#34c759" d="M0 50l20-23 14 16 9-8 17 17v8H0z"/>', '#0a84ff']
+    ['Gallery', '#7cc8ff', '#e8f6ff', '<circle cx="43" cy="17" r="7" fill="#ffcc00"/><path fill="#34c759" d="M0 50l20-23 14 16 9-8 17 17v8H0z"/>', '#0a84ff'],
+    ['Google', '#fff', '#eef1f6', '<text x="30" y="43" text-anchor="middle" font-family="Arial" font-size="36" font-weight="700" fill="#4285f4">G</text>', '#4285f4']
   ];
   function icon(el, app) {
     el.style.setProperty('--a', app[1]);
@@ -41,7 +42,7 @@ Phone.home = (function () {
     if ([0, 3, 5, 7, 9, 15, 16, 1].indexOf(id) < 0 && !Phone.net.check()) return;
     Phone.app.reset();
     // Vehicle, Kamera, Gallery, WhatsApp, dan Kontak punya layar sendiri
-    if ([2, 4, 5, 6, 7, 9, 10, 12, 15, 16].indexOf(id) < 0) {
+    if ([2, 4, 5, 6, 7, 9, 10, 12, 15, 16, 17].indexOf(id) < 0) {
       Phone.app.theme(APPS[id][4]);
       $('appview').hidden = false;
     }
