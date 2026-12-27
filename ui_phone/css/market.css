@@ -1,0 +1,91 @@
+/* Harga Pasar: market tracker ala iOS, mengikuti token tema ponsel */
+#screen>#marketapp { position: absolute; inset: 0; padding: 46px 0 18px; background: var(--bg); color: var(--label); font-variant-numeric: tabular-nums; }
+#screen>#marketapp[hidden] { display: none; }
+#marketapp button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+#marketapp button:focus-visible, #marketapp input:focus-visible { outline: 2px solid var(--tint); outline-offset: 2px; }
+.mkPage { display: flex; flex-direction: column; height: 100%; }
+.mkTop { display: flex; justify-content: space-between; align-items: center; padding: 4px 16px 6px; font-size: 15px; }
+#marketapp .mkTop button { color: var(--tint); }
+.mkLive { color: var(--green); font-size: 12px; font-weight: 600; }
+.mkScroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 0 14px 20px; touch-action: pan-y; scrollbar-width: none; }
+.mkScroll h2 { font-size: 30px; letter-spacing: -.02em; }
+.mkScroll h3 { font-size: 17px; margin: 20px 2px 8px; }
+.mkSub { color: var(--label-2); font-size: 13px; margin: 2px 0 12px; }
+
+.mkSummary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mkSummary div { padding: 10px 12px; border-radius: 16px; background: var(--surface); }
+.mkSummary b { display: block; font-size: 22px; }
+.mkSummary span { font-size: 12px; color: var(--label-2); }
+.mkSummary .up b { color: var(--green); }
+.mkSummary .down b { color: var(--red); }
+
+.mkMovers { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; touch-action: pan-x; scrollbar-width: none; }
+.mkMovers[hidden] { display: none; }
+#marketapp .mkMover { flex: none; width: 112px; padding: 11px; border-radius: 18px; background: var(--surface); text-align: left; }
+.mkMover span, .mkMover b, .mkMover small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mkMover span { margin-top: 8px; font-size: 12px; color: var(--label-2); }
+.mkMover b { font-size: 18px; }
+.mkMover small { font-size: 12px; font-weight: 600; }
+.mkMover.up small { color: var(--green); }
+.mkMover.down small { color: var(--red); }
+
+.mkSticky { position: sticky; top: 0; z-index: 2; padding: 10px 0 8px; background: var(--bg); }
+.mkSearch { width: 100%; border: 0; border-radius: 11px; padding: 9px 12px; background: var(--surface-2); color: var(--label); font: inherit; font-size: 14px; user-select: text; }
+.mkChips { display: flex; gap: 6px; margin: 8px 0; overflow-x: auto; touch-action: pan-x; scrollbar-width: none; }
+#marketapp .mkChips button { flex: none; padding: 6px 13px; border-radius: 99px; background: var(--surface); font-size: 13px; }
+#marketapp .mkChips button.on { background: var(--label); color: var(--bg); font-weight: 600; }
+.mkSeg { display: flex; padding: 2px; border-radius: 10px; background: var(--surface-2); }
+#marketapp .mkSeg button { flex: 1; padding: 6px 0; border-radius: 8px; font-size: 12px; }
+#marketapp .mkSeg button.on { background: var(--fill); font-weight: 700; }
+
+.mkList { display: flex; flex-direction: column; gap: 7px; }
+#marketapp .mkCard { display: flex; align-items: center; gap: 9px; width: 100%; padding: 10px; border-radius: 18px; background: var(--surface); text-align: left; }
+.mkArt { flex: none; display: block; width: 44px; height: 44px; padding: 5px; border-radius: 13px; }
+.mkArt svg { display: block; width: 100%; height: 100%; }
+.mkArt.small { width: 34px; height: 34px; padding: 3px; border-radius: 10px; }
+.mkArt.big { width: 56px; height: 56px; padding: 6px; border-radius: 16px; }
+.mkName { flex: 1; min-width: 0; }
+.mkName b, .mkName small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mkName b { font-size: 14px; }
+.mkName small { font-size: 12px; color: var(--label-2); }
+.mkSpark { flex: none; width: 48px; height: 28px; fill: none; stroke: var(--label-2); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.mkSpark.up { stroke: var(--green); }
+.mkSpark.down { stroke: var(--red); }
+.mkPrice { flex: none; width: 74px; text-align: right; }
+.mkPrice b { display: block; font-size: 16px; }
+.mkPill { display: inline-block; min-width: 68px; margin-top: 2px; padding: 2px 6px; border-radius: 6px; background: var(--fill); font-size: 11px; font-weight: 700; text-align: center; white-space: nowrap; }
+.mkPill.up { background: var(--green); color: #00210b; }
+.mkPill.down { background: var(--red); color: #fff; }
+.mkPill.none { color: var(--label-2); }
+
+.mkTitle { display: flex; align-items: center; gap: 12px; }
+.mkTitle h2 { font-size: 24px; }
+.mkTitle small, .mkHead>small { color: var(--label-2); font-size: 12px; }
+.mkHead>strong { display: block; margin-top: 14px; font-size: 38px; letter-spacing: -.03em; }
+.mkHead>p { font-size: 14px; font-weight: 600; color: var(--label-2); }
+.mkHead>p.up { color: var(--green); }
+.mkHead>p.down { color: var(--red); }
+.mkHead>small { display: block; margin-bottom: 12px; }
+.mkChart { min-height: 196px; margin-top: 10px; }
+.mkChart svg { display: block; width: 100%; overflow: visible; color: var(--label-2); touch-action: none; cursor: crosshair; }
+.mkChart svg.up { color: var(--green); }
+.mkChart svg.down { color: var(--red); }
+.mkChart .line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.mkChart .area { fill: currentColor; opacity: .13; }
+.mkChart .ref { fill: none; stroke: var(--label-2); stroke-dasharray: 2 4; opacity: .6; }
+.mkChart .cross { fill: none; stroke: var(--label-2); }
+.mkChart circle { fill: currentColor; stroke: var(--bg); stroke-width: 2; }
+.mkAxis { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; color: var(--label-2); }
+.mkStats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.mkStats div { padding: 9px 12px; border-radius: 14px; background: var(--surface); }
+.mkStats span { display: block; font-size: 12px; color: var(--label-2); }
+.mkStats b { font-size: 18px; }
+.mkSheet { padding: 2px 14px; border-radius: 18px; background: var(--surface); }
+.mkRow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--sep); font-size: 13px; }
+.mkRow:last-child { border-bottom: 0; }
+.mkRow span { color: var(--label-2); }
+.mkRow b { flex: 1; text-align: right; }
+.mkSheet p { padding: 10px 0; font-size: 12px; line-height: 1.45; color: var(--label-2); }
+.mkEmpty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 36px 14px; text-align: center; font-size: 13px; color: var(--label-2); }
+.mkEmpty b { color: var(--label); font-size: 14px; }
+#marketapp .mkRetry { color: var(--tint); }

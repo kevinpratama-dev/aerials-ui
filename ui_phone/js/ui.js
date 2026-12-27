@@ -108,7 +108,7 @@
   };
 
   // warna status bar mengikuti konten di bawahnya (mode terang)
-  var APPS = ['appview', 'chat', 'settings', 'vehapp', 'gallery', 'xapp'];
+  var APPS = ['appview', 'chat', 'settings', 'vehapp', 'gallery', 'xapp', 'uberapp', 'marketapp', 'musicapp'];
   function statusBar() {
     var lit = APPS.some(function (id) { return !$(id).hidden; });
     var st = $('waStatus');

@@ -41,7 +41,7 @@
     p.textContent = String(body).replace(/\{[0-9a-fA-F]{6}\}/g, '');
     head.appendChild(t); head.appendChild(s);
     // nama grup = notifikasi WhatsApp
-    var app = title === 'X' ? 3 : title === 'Baterai' ? 0 : 7, body2 = document.createElement('div');
+    var app = title === 'X' ? 3 : title === 'AirDrop' ? 5 : title === 'Baterai' ? 0 : 7, body2 = document.createElement('div');
     Phone.home.icon(el, app);
     body2.appendChild(head); body2.appendChild(p);
     el.appendChild(body2);

@@ -1,0 +1,123 @@
+/* AirDrop bergaya iOS: radar, lingkaran perangkat dengan cincin progres, kartu konten, dan kartu penerimaan */
+#screen>#dropapp { display: flex; flex-direction: column; padding: 46px 16px 22px; background: var(--bg); }
+#screen>#dropapp[hidden] { display: none; }
+#dropapp button, .dropCard button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+#dropapp button:focus-visible, .dropCard button:focus-visible { outline: 2px solid var(--tint); }
+#dropapp .adTop button { color: var(--tint); }
+#dropapp h2 { font-size: 32px; font-weight: 700; letter-spacing: -.5px; margin: 2px 0 10px; }
+
+.adIco { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; font-style: normal; }
+.adIco svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.adIco .fill { fill: currentColor; stroke: none; }
+.adIco.tint { color: var(--tint); }
+
+#dropapp .adVis { display: flex; flex: none; align-items: center; gap: 10px; width: 100%; padding: 11px 12px; border-radius: 12px; background: var(--surface); font-size: 15px; text-align: left; }
+.adVis>.adIco { color: var(--tint); }
+.adVis span { flex: 1; }
+.adVis em { font-style: normal; color: var(--label-2); font-size: 14px; }
+.adVis>.adIco.chev { width: 13px; height: 13px; color: var(--label-2); }
+
+.adRadar { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.adWave { position: absolute; left: 50%; top: 50%; width: 330px; height: 330px; margin: -165px; border-radius: 50%; border: 1px solid var(--tint); background: radial-gradient(transparent 55%, rgba(10, 132, 255, .14)); opacity: 0; animation: adPulse 3s ease-out infinite; }
+.adWave:nth-child(2) { animation-delay: 1s; }
+.adWave:nth-child(3) { animation-delay: 2s; }
+.adRadar.still .adWave { animation: none; }
+@keyframes adPulse { from { transform: scale(.15); opacity: .8; } to { transform: scale(1); opacity: 0; } }
+.adRadar>.adCore { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px; padding: 14px; border-radius: 50%; background: var(--tint); color: #fff; transition: transform .4s var(--ease), opacity .4s; }
+.adRadar.has>.adCore { opacity: 0; transform: scale(.4); }
+.adRadar.off>.adCore { background: var(--fill); }
+.adPeers { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center; align-content: safe center; justify-content: center; gap: 14px 10px; overflow-y: auto; touch-action: pan-y; }
+#dropapp .adPeer { width: 98px; text-align: center; animation: adIn .35s var(--ease); }
+@keyframes adIn { from { transform: scale(.6); opacity: 0; } }
+.adPeer b { display: block; font-size: 12px; font-weight: 500; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.adPeer small { display: block; min-height: 14px; font-size: 11px; color: var(--label-2); }
+.adPeer.send small { color: var(--tint); }
+.adPeer.done small { color: var(--green); }
+.adPeer.fail small { color: var(--red); }
+
+.adRing { position: relative; width: 72px; height: 72px; margin: 0 auto 6px; padding: 4px; border-radius: 50%; background: conic-gradient(var(--tint) calc(var(--p) * 1%), var(--surface-2) 0); }
+.adRing .avatar, .dropHead .avatar { display: grid; place-items: center; width: 100%; height: 100%; margin: 0; border-radius: 50%; color: #fff; font-style: normal; font-size: 24px; }
+.adPeer.wait .adRing::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 4px solid transparent; border-top-color: var(--tint); animation: adSpin .9s linear infinite; }
+.adPeer.send .adRing::before { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px var(--tint); animation: adFly .8s ease-in infinite; }
+@keyframes adSpin { to { transform: rotate(360deg); } }
+@keyframes adFly { from { transform: translateY(70px) scale(1.2); opacity: 0; } 40% { opacity: 1; } to { transform: translateY(0) scale(.4); opacity: 0; } }
+.adPeer.done .adRing { background: var(--green); animation: adPop .45s var(--ease); }
+.adPeer.fail .adRing { background: var(--red); animation: adShake .4s; }
+@keyframes adPop { 50% { transform: scale(1.12); } }
+@keyframes adShake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.adBadge { position: absolute; right: -2px; bottom: -2px; }
+.adBadge:empty { display: none; }
+.adBadge .adIco { width: 24px; height: 24px; padding: 4px; border-radius: 50%; background: var(--green); color: #fff; animation: adIn .3s var(--ease); }
+.adBadge .adIco svg { stroke-width: 3; }
+.adBadge path { stroke-dasharray: 1; animation: adDraw .5s .1s var(--ease) both; }
+@keyframes adDraw { from { stroke-dashoffset: 1; } }
+.adPeer.fail .adBadge .adIco, .dropCard.s4 .adBadge .adIco { background: var(--red); }
+
+.adHint { text-align: center; color: var(--label-2); font-size: 12px; min-height: 16px; margin: 4px 0 8px; }
+.adStatus { position: relative; display: flex; flex: none; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; padding: 9px 10px 9px 12px; border-radius: 12px; background: var(--surface); font-size: 13px; overflow: hidden; }
+.adStatus[hidden] { display: none; }
+.adStatus span { min-width: 0; }
+.adStatus.s3 span { color: var(--green); }
+.adStatus.s4 span { color: var(--red); }
+.adLine { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--tint); }
+#dropapp .adPill { flex: none; padding: 5px 12px; border-radius: 14px; background: var(--surface-2); color: var(--tint); font-size: 13px; font-weight: 600; }
+
+.adPreview { display: flex; flex: none; align-items: center; gap: 12px; min-height: 68px; padding: 10px 12px; border-radius: 16px; background: var(--surface); font-size: 14px; }
+.adText { flex: 1; min-width: 0; text-align: left; }
+.adText b, .adText small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.adText small { color: var(--label-2); font-size: 12px; }
+.adPreview .avatar, .adOption .avatar { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: 0; border-radius: 50%; color: #fff; font-style: normal; }
+.adThumb, .adMap, .adEmpty { flex: none; width: 48px; height: 48px; border-radius: 10px; background: var(--surface-2) center / cover; }
+.adEmpty { padding: 12px; color: var(--label-2); }
+.adMap { display: grid; place-items: center; color: var(--red); background: linear-gradient(35deg, transparent 44%, #fff 45% 55%, transparent 56%), linear-gradient(-60deg, transparent 62%, #ffe08a 63% 71%, transparent 72%), #bfe3b4; }
+.adKinds { display: flex; flex: none; justify-content: space-between; margin-top: 10px; }
+#dropapp .adKinds button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; font-size: 11px; color: var(--label-2); }
+.adKinds .adIco { width: 46px; height: 46px; padding: 11px; border-radius: 50%; background: var(--surface); transition: background .2s, color .2s; }
+.adKinds .on { color: var(--label); }
+.adKinds .on .adIco { background: var(--tint); color: #fff; }
+
+.adShade { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(0, 0, 0, .4); }
+.adSheet { max-height: 75%; display: flex; flex-direction: column; gap: 10px; padding: 16px 16px 26px; border-radius: 22px 22px 0 0; background: var(--sheet); box-shadow: var(--shadow); animation: adUp .35s var(--ease); }
+@keyframes adUp { from { transform: translateY(100%); } }
+.adSheet h3 { font-size: 16px; text-align: center; }
+.adGroup { flex: none; border-radius: 12px; background: var(--surface); overflow: hidden; }
+.adScroll, .adGrid { overflow-y: auto; min-height: 0; touch-action: pan-y; }
+.adScroll.adGroup { flex: 0 1 auto; overflow-y: auto; }
+#dropapp .adOption { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 12px 14px; text-align: left; font-size: 15px; }
+#dropapp .adOption+.adOption { border-top: .5px solid var(--sep); }
+.adFoot { margin: 0 4px; color: var(--label-2); font-size: 12px; }
+.adGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+#dropapp .adGrid button { aspect-ratio: 1; background: var(--surface-2) center / cover; }
+#dropapp .adMain, #dropapp .adSoft { flex: none; padding: 13px; border-radius: 14px; font-weight: 600; }
+#dropapp .adMain { background: var(--tint); color: #fff; }
+#dropapp .adSoft { background: var(--surface); }
+
+.dropWrap { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(0, 0, 0, .45); color: var(--label); }
+.dropCard { width: 276px; border-radius: 20px; overflow: hidden; text-align: center; background: var(--material); box-shadow: var(--shadow); animation: adIn .35s var(--ease); }
+.dropHead { position: relative; width: 62px; height: 62px; margin: 18px auto 0; border-radius: 50%; }
+.dropCard.s1 .dropHead { animation: adHalo 1.6s ease-out infinite; }
+.dropCard.s2 .dropHead::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 3px solid transparent; border-top-color: var(--tint); animation: adSpin .9s linear infinite; }
+.dropCard.s3 .dropHead { animation: adPop .45s var(--ease); }
+.dropCard.s4 .dropHead { animation: adShake .4s; }
+@keyframes adHalo { from { box-shadow: 0 0 0 0 rgba(10, 132, 255, .55); } to { box-shadow: 0 0 0 16px rgba(10, 132, 255, 0); } }
+.dropCard>b { display: block; padding-top: 10px; font-size: 17px; }
+.dropCard>span, .dropCard>small { display: block; padding: 4px 16px; font-size: 13px; }
+.dropContent { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 16px; font-size: 14px; }
+.dropContent .adThumb { width: 210px; height: 150px; }
+.dropContent .adMap { width: 210px; height: 90px; }
+.dropContent .adMap .adIco { width: 32px; height: 32px; }
+.adBar { height: 5px; margin: 8px 18px 0; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.adBar[hidden] { display: none; }
+.adBar i { display: block; height: 100%; width: 0; background: var(--tint); transition: width .4s linear; }
+.dropCard.s3 .adBar i { background: var(--green); }
+.dropCard.s3>small { color: var(--green); }
+.dropCard.s4>small { color: var(--red); }
+.dropCard nav { display: flex; margin-top: 10px; border-top: .5px solid var(--sep); }
+.dropCard nav button { flex: 1; padding: 13px; color: var(--tint); font-size: 16px; }
+.dropCard nav button+button { border-left: .5px solid var(--sep); }
+.dropCard nav button.bold { font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  #dropapp *, #dropapp *::before, .dropWrap *, .dropWrap *::after { animation: none !important; }
+  .adWave:first-child { opacity: .4; transform: scale(.7); }
+}

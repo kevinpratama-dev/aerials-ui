@@ -192,6 +192,7 @@ Phone.gallery = (function () {
         Phone.menu(at, [
           { label: 'Lihat', run: function () { show(i); } },
           { label: 'Info', run: function () { show(i); $('galInfo').hidden = false; } },
+          { label: 'AirDrop', run: function () { Phone.airdrop.share(p.id); } },
           { label: 'Posting ke X', run: function () { share(p.id); } },
           { label: 'Hapus', danger: true, run: function () { confirmDelete(p.id); } }
         ]);
